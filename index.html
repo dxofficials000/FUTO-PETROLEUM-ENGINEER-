@@ -1,0 +1,2600 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTO PET-PRO | Petroleum Engineering Study Companion (100L – 500L)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            futo: {
+              green: '#0B6623',
+              emerald: '#108A33',
+              dark: '#063B14',
+              gold: '#D97706',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth flip card utilities */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 138, 51, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 138, 51, 0.65);
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-subtle {
+      animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main App Shell -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30">
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-emerald-900/20 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">FUTO PET-PRO</span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">SEET</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Dept. of Petroleum Engineering</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto" id="desktop-nav">
+        <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>Dashboard & Overview</span>
+        </button>
+
+        <button data-tab="courses" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          <span>Courses & Past Questions</span>
+        </button>
+
+        <button data-tab="cbt" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>Timed CBT Simulator</span>
+        </button>
+
+        <button data-tab="generator" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+          <span>Note-to-Study-Set AI</span>
+        </button>
+
+        <button data-tab="tutor" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+          <span>Lumi-PET AI Tutor</span>
+        </button>
+
+        <button data-tab="cgpa" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+          <span>FUTO 5.0 CGPA Tracker</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Student Level Selector & Theme Toggle -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="bg-slate-100 dark:bg-slate-800/70 p-3 rounded-xl">
+          <label for="active-level-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Active Student Level</label>
+          <select id="active-level-select" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="100L">100 Level (Year 1 - SEET Foundation)</option>
+            <option value="200L">200 Level (Year 2 - Pre-PET & Eng)</option>
+            <option value="300L" selected>300 Level (Year 3 - Core PET)</option>
+            <option value="400L">400 Level (Year 4 - Advanced & SIWES)</option>
+            <option value="500L">500 Level (Year 5 - Final Year PET)</option>
+          </select>
+        </div>
+
+        <button id="theme-toggle-desktop" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+          <span class="flex items-center gap-2">
+            <span id="theme-icon-desktop">🌙</span>
+            <span id="theme-label-desktop">Dark Mode Active</span>
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Switch</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-700 to-amber-500 flex items-center justify-center text-white font-bold shadow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-none">FUTO PET-PRO</h1>
+          <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Petroleum Engineering • SEET</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="mobile-level-select" aria-label="Select Student Level" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
+          <option value="100L">100L</option>
+          <option value="200L">200L</option>
+          <option value="300L" selected>300L</option>
+          <option value="400L">400L</option>
+          <option value="500L">500L</option>
+        </select>
+        <button id="theme-toggle-mobile" aria-label="Toggle Theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <span id="theme-icon-mobile">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 lg:pl-72 pb-24 lg:pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+          <!-- Hero Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-emerald-700/40">
+            <div class="relative z-10 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+                <span>🛢️ Federal University of Technology, Owerri (FUTO)</span>
+                <span>•</span>
+                <span>SEET</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                Study Like a Pro for <span class="text-amber-400">Petroleum Engineering</span> at FUTO.
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                Master Harmattan & Rain semester courses from 100L MTH 101/103 & PHY 101 up to 500L Reservoir, Drilling & Offshore Engineering with authentic FUTO past questions, lecturer marking guides, timed CBT drills, and Lumi-PET AI.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button onclick="switchTab('courses')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/25 transition-all">
+                  Browse FUTO Courses & PQ
+                </button>
+                <button onclick="switchTab('cbt')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold text-sm transition-all">
+                  Start Timed CBT Exam
+                </button>
+                <button onclick="switchTab('generator')" class="px-5 py-3 rounded-xl bg-emerald-600/60 hover:bg-emerald-600 border border-emerald-400/30 text-white font-semibold text-sm transition-all">
+                  ✨ Generate Study Set from Notes
+                </button>
+              </div>
+            </div>
+            <!-- Decorative Oil Derrick / Rig Vector Silhouette -->
+            <svg class="hidden md:block absolute right-6 bottom-0 w-56 h-56 text-emerald-500/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L8 22h2.2l.8-4h2l.8 4H16L12 2zm-.6 10l.6-3.2.6 3.2h-1.2zm-.4 2h2l.4 2h-2.8l.4-2zM4 20h16v2H4v-2z"/>
+            </svg>
+          </div>
+
+          <!-- Quick Telemetry / Progress Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">FUTO PET Courses</span>
+                <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm">📚</span>
+              </div>
+              <p id="stat-total-courses" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">30</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">100L – 500L Harmattan & Rain</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">CBT Drills Taken</span>
+                <span class="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm">⏱️</span>
+              </div>
+              <p id="stat-cbt-count" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</p>
+              <p id="stat-cbt-avg" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Avg Score: --%</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">AI Study Sets</span>
+                <span class="p-2 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 text-sm">🧠</span>
+              </div>
+              <p id="stat-ai-sets" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Saved locally offline</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Current CGPA (5.0)</span>
+                <span class="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm">🎓</span>
+              </div>
+              <p id="stat-cgpa" class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">4.55</p>
+              <p id="stat-cgpa-class" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-1">First Class Honours</p>
+            </div>
+          </div>
+
+          <!-- Recommended Courses for Active Level & Recent Activity -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Priority Courses for <span id="dash-active-level" class="text-emerald-600 dark:text-emerald-400">300L</span></h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Jump straight into past questions, flashcards & marking guides</p>
+                </div>
+                <button onclick="switchTab('courses')" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">View All →</button>
+              </div>
+              <div id="dash-recommended-courses" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- Bookmarked Past Questions & Recent CBT Scores -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Recent CBT History & Bookmarks</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Your locally stored exam readiness log</p>
+                <div id="dash-history-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="switchTab('tutor')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center gap-2">
+                  <span>🤖 Ask Lumi-PET AI a Question</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: COURSES & PAST QUESTIONS HUB ==================== -->
+        <section id="tab-courses" class="tab-section hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">FUTO Petroleum Engineering Curriculum & PQ Hub</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Authentic SEET courses (100L – 500L) with CBT questions, Theory marking guides & flashcards</p>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col md:flex-row gap-3">
+              <!-- Level Pills -->
+              <div class="flex flex-wrap gap-1.5" id="course-level-filters">
+                <button data-level="ALL" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">All Levels</button>
+                <button data-level="100L" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">100L</button>
+                <button data-level="200L" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">200L</button>
+                <button data-level="300L" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">300L</button>
+                <button data-level="400L" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">400L</button>
+                <button data-level="500L" class="level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">500L</button>
+              </div>
+
+              <!-- Semester Filter & Search -->
+              <div class="flex flex-1 gap-2">
+                <select id="course-semester-filter" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="ALL">All Semesters</option>
+                  <option value="Harmattan">Harmattan Semester</option>
+                  <option value="Rain">Rain Semester</option>
+                </select>
+                <input type="text" id="course-search-input" placeholder="Search code or title (e.g., MTH 103, Drilling, Reservoir)..." class="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Grid View -->
+          <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+          <!-- Course Study Drawer / Detail View -->
+          <div id="course-detail-panel" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button onclick="closeCourseDetail()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">← Back to Courses</button>
+                  <span id="detail-course-badge" class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">300L • Harmattan • 3 Units</span>
+                </div>
+                <h3 id="detail-course-title" class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">PET 301: Drilling Technology I</h3>
+                <p id="detail-course-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+              </div>
+              <button id="detail-start-cbt-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow shrink-0">
+                ⏱️ Launch CBT Drill for Course
+              </button>
+            </div>
+
+            <!-- Sub-navigation inside Course Detail -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <button data-subtab="summary" class="course-subtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">📐 Formula & Concept Sheet</button>
+              <button data-subtab="flashcards" class="course-subtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">🃏 Interactive Flashcards</button>
+              <button data-subtab="cbt-pq" class="course-subtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">✅ Objective Past Questions</button>
+              <button data-subtab="theory-pq" class="course-subtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">✍️ Theory & Lecturer Marking Guide</button>
+            </div>
+
+            <!-- Sub-tab Contents -->
+            <div id="subtab-summary" class="course-subtab-content space-y-4"></div>
+            <div id="subtab-flashcards" class="course-subtab-content hidden space-y-4"></div>
+            <div id="subtab-cbt-pq" class="course-subtab-content hidden space-y-4"></div>
+            <div id="subtab-theory-pq" class="course-subtab-content hidden space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: TIMED CBT SIMULATOR ==================== -->
+        <section id="tab-cbt" class="tab-section hidden space-y-6">
+          <!-- CBT Setup View -->
+          <div id="cbt-setup-view" class="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div class="text-center">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold mb-2">FUTO E-Exam & CBT Practice Hall</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Timed CBT Exam Simulator</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Simulate FUTO 100L/200L computer-based tests and core Petroleum Engineering objective exams under real clock pressure.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Select Course or AI Study Set</label>
+                <select id="cbt-course-select" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Number of Questions</label>
+                  <select id="cbt-qcount-select" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    <option value="5">5 Questions (Quick Sprint)</option>
+                    <option value="10" selected>10 Questions (Standard Drill)</option>
+                    <option value="15">15 Questions (Full Mock)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Exam Duration</label>
+                  <select id="cbt-timer-select" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    <option value="3">3 Minutes (Speed Mode)</option>
+                    <option value="7" selected>7 Minutes (FUTO CBT Pace)</option>
+                    <option value="15">15 Minutes (Relaxed)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="startCbtSession()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all">
+              🚀 Start CBT Examination Now
+            </button>
+          </div>
+
+          <!-- CBT Active Exam View -->
+          <div id="cbt-active-view" class="hidden max-w-4xl mx-auto space-y-5">
+            <!-- Top Exam Bar -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+              <div>
+                <span id="cbt-active-course-code" class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">MTH 103</span>
+                <h3 id="cbt-active-course-title" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Elementary Mathematics III</h3>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                  <span class="text-sm">⏱️</span>
+                  <span id="cbt-timer-display" class="font-mono font-extrabold text-base text-amber-600 dark:text-amber-400">07:00</span>
+                </div>
+                <button onclick="submitCbtExam()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow">
+                  Submit Exam
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Palette -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Question Navigator</span>
+                <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Answered</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Flagged</span>
+                </div>
+              </div>
+              <div id="cbt-question-palette" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+              <div class="flex items-center justify-between">
+                <span id="cbt-q-number" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Question 1 of 10</span>
+                <button id="cbt-flag-btn" onclick="toggleFlagCurrentCbt()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors">
+                  🚩 Flag for Review
+                </button>
+              </div>
+
+              <p id="cbt-q-text" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed"></p>
+
+              <div id="cbt-options-list" class="space-y-3"></div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button id="cbt-prev-btn" onclick="navigateCbtQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
+                  ← Previous
+                </button>
+                <button id="cbt-next-btn" onclick="navigateCbtQuestion(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">
+                  Next Question →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CBT Results View -->
+          <div id="cbt-results-view" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-lg space-y-4">
+              <div id="cbt-score-badge" class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-500/15 border-4 border-emerald-500 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mx-auto">
+                80%
+              </div>
+              <h3 id="cbt-result-headline" class="text-2xl font-extrabold text-slate-900 dark:text-white">Excellent Performance! (Grade A)</h3>
+              <p id="cbt-result-subtext" class="text-sm text-slate-500 dark:text-slate-400">You scored 8 out of 10 in 04:12.</p>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button onclick="resetCbtToSetup()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Take Another CBT</button>
+                <button onclick="switchTab('courses')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs">Return to Courses</button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h4 class="font-bold text-lg text-slate-900 dark:text-white">Detailed Answer Review & Lecturer Explanations</h4>
+              <div id="cbt-review-list" class="space-y-4"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: NOTE-TO-STUDY-SET AI GENERATOR ==================== -->
+        <section id="tab-generator" class="tab-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Input Panel -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 h-fit">
+              <div>
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 text-xs font-bold">✨ AI Study Engine</span>
+                <h2 class="mt-2 text-xl font-extrabold text-slate-900 dark:text-white">Note-to-Study-Set Generator</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paste any FUTO lecture handout, copied board notes, or textbook excerpt to instantly build flashcards, CBT MCQs, and exam takeaways.</p>
+              </div>
+
+              <!-- Quick Sample Presets -->
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Load Sample FUTO Lecture Note:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="loadNotePreset('mth103')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold transition-colors">MTH 103: Vectors</button>
+                  <button onclick="loadNotePreset('pet301')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold transition-colors">PET 301: Hoisting System</button>
+                  <button onclick="loadNotePreset('pet302')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold transition-colors">PET 302: Darcy's Law</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Course Code & Topic Title</label>
+                <input type="text" id="gen-topic-input" placeholder="e.g., PET 304 - Drilling Mud Rheology" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Lecture Handout / Board Notes</label>
+                <textarea id="gen-notes-textarea" rows="8" placeholder="Paste your FUTO lecture notes, formulas, or definitions here..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+
+              <button id="gen-submit-btn" onclick="generateStudySetAI()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-600 hover:from-emerald-500 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <span>⚡ Generate Flashcards, CBT & Summary</span>
+              </button>
+            </div>
+
+            <!-- Right Output & Saved Sets Panel -->
+            <div class="lg:col-span-7 space-y-6">
+              <div id="gen-output-container" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 min-h-[340px] flex flex-col justify-center">
+                <div class="text-center max-w-md mx-auto space-y-3">
+                  <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl mx-auto">📑</div>
+                  <h3 class="font-bold text-base text-slate-900 dark:text-white">Your Generated Study Set Appears Here</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Select a sample FUTO preset on the left or paste your own lecture notes to create interactive flashcards and CBT questions saved directly to your browser.</p>
+                </div>
+              </div>
+
+              <!-- Saved AI Study Sets -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-base text-slate-900 dark:text-white">Saved Offline Study Sets</h3>
+                  <span id="saved-sets-badge" class="text-xs font-semibold text-slate-500">0 sets</span>
+                </div>
+                <div id="saved-ai-sets-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: LUMI-PET AI TUTOR ==================== -->
+        <section id="tab-tutor" class="tab-section hidden">
+          <div class="max-w-4xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden flex flex-col h-[75vh] min-h-[520px]">
+            <!-- Tutor Header -->
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-900 to-slate-900 text-white flex items-center justify-between border-b border-emerald-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
+                  🤖
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-extrabold text-sm sm:text-base">Lumi-PET AI Tutor</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">FUTO SEET Tuned</span>
+                  </div>
+                  <p class="text-xs text-emerald-200/80">100L–500L Petroleum Engineering & SEET Exam Coach</p>
+                </div>
+              </div>
+              <button onclick="clearTutorChat()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Clear Chat</button>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex gap-2 overflow-x-auto">
+              <button onclick="sendQuickTutorPrompt('Solve a typical FUTO MTH 103 vector cross product and unit vector exam question step-by-step.')" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500">
+                📐 Solve MTH 103 Vector PQ
+              </button>
+              <button onclick="sendQuickTutorPrompt('Explain Darcy\'s Law for radial flow in PET 302 Reservoir Engineering with oilfield units and a worked example.')" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500">
+                🛢️ Darcy's Law (PET 302)
+              </button>
+              <button onclick="sendQuickTutorPrompt('How do FUTO SEET lecturers grade theory calculations in PET 301 and PET 306? Give me a checklist.')" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500">
+                ✍️ FUTO Marking Guide Tips
+              </button>
+              <button onclick="sendQuickTutorPrompt('Explain Kick Detection and Well Control (Driller\'s Method) for PET 401.')" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500">
+                ⚠️ Well Control (PET 401)
+              </button>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="tutor-chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4"></div>
+
+            <!-- Chat Input Form -->
+            <form onsubmit="handleTutorSubmit(event)" class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+              <input type="text" id="tutor-user-input" placeholder="Ask any FUTO PET or 100L/200L SEET question (e.g., Hydrostatic pressure, Nodal analysis, Vectors)..." class="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button type="submit" id="tutor-send-btn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition-colors shrink-0">
+                Send
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: FUTO 5.0 CGPA CALCULATOR ==================== -->
+        <section id="tab-cgpa" class="tab-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Course Grade Entry -->
+            <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">FUTO 5.0 Scale GPA / CGPA Calculator</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Official FUTO Grading: A (70–100)=5, B (60–69)=4, C (50–59)=3, D (45–49)=2, E (40–44)=1, F (0–39)=0</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="loadSampleCgpaPreset('100L')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-colors">Load 100L Sample</button>
+                  <button onclick="loadSampleCgpaPreset('300L')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-colors">Load 300L Sample</button>
+                </div>
+              </div>
+
+              <!-- Previous Cumulative Standing (Optional) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Previous Total Credit Units (TCU)</label>
+                  <input type="number" id="prev-tcu-input" min="0" value="44" oninput="recalculateCgpa()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Previous Total Grade Points (TGP)</label>
+                  <input type="number" id="prev-tgp-input" min="0" value="200" oninput="recalculateCgpa()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 dark:text-white" />
+                </div>
+              </div>
+
+              <!-- Current Semester Course Rows -->
+              <div class="space-y-2.5">
+                <div class="grid grid-cols-12 gap-2 text-[11px] font-bold uppercase text-slate-500 px-1">
+                  <div class="col-span-5 sm:col-span-6">Course Code</div>
+                  <div class="col-span-3 sm:col-span-2">Units</div>
+                  <div class="col-span-3 sm:col-span-3">Grade</div>
+                  <div class="col-span-1 text-right">Del</div>
+                </div>
+                <div id="cgpa-rows-container" class="space-y-2"></div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="addCgpaRow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">
+                  + Add Course Row
+                </button>
+                <button onclick="saveCgpaToStorage()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs">
+                  💾 Save Record Locally
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Summary & Target Predictor -->
+            <div class="lg:col-span-4 space-y-6">
+              <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-emerald-700/40 space-y-5">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Cumulative Standing</span>
+                  <div class="mt-2 flex items-baseline gap-3">
+                    <span id="cgpa-display-value" class="text-5xl font-extrabold text-amber-400">4.55</span>
+                    <span class="text-sm text-emerald-200">/ 5.00</span>
+                  </div>
+                  <div id="cgpa-class-badge" class="mt-2 inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                    First Class Honours (4.50 – 5.00)
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10 text-xs">
+                  <div>
+                    <span class="text-emerald-200/70 block">Semester GPA</span>
+                    <span id="sem-gpa-display" class="text-lg font-extrabold text-white">4.56</span>
+                  </div>
+                  <div>
+                    <span class="text-emerald-200/70 block">Semester Units</span>
+                    <span id="sem-units-display" class="text-lg font-extrabold text-white">18</span>
+                  </div>
+                  <div>
+                    <span class="text-emerald-200/70 block">Cumulative Units</span>
+                    <span id="cum-units-display" class="text-lg font-extrabold text-white">62</span>
+                  </div>
+                  <div>
+                    <span class="text-emerald-200/70 block">Cumulative Points</span>
+                    <span id="cum-points-display" class="text-lg font-extrabold text-white">282</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Target CGPA Forecaster -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">🎯 Target Class Predictor</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Calculate the average GPA needed across your remaining credit units to graduate with your dream class.</p>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Graduation CGPA</label>
+                    <select id="target-cgpa-select" onchange="updateTargetPredictor()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                      <option value="4.50" selected>First Class Honours (4.50)</option>
+                      <option value="3.50">Second Class Upper - 2:1 (3.50)</option>
+                      <option value="2.40">Second Class Lower - 2:2 (2.40)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Remaining Credit Units to 500L</label>
+                    <input type="number" id="remaining-units-input" min="1" max="200" value="90" oninput="updateTargetPredictor()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white" />
+                  </div>
+                  <div id="target-predictor-result" class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex justify-around items-center">
+      <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-emerald-600 dark:text-emerald-400 font-bold text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        <span>Home</span>
+      </button>
+      <button data-tab="courses" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        <span>Courses</span>
+      </button>
+      <button data-tab="cbt" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span>CBT</span>
+      </button>
+      <button data-tab="generator" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+        <span>AI Notes</span>
+      </button>
+      <button data-tab="tutor" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+        <span>Lumi AI</span>
+      </button>
+      <button data-tab="cgpa" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+        <span>CGPA</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Application Logic & Authentic FUTO Petroleum Engineering Dataset -->
+  <script>
+    // =========================================================================
+    // 1. AUTHENTIC FUTO PETROLEUM ENGINEERING (100L - 500L) CURRICULUM DATA
+    // =========================================================================
+    const FUTO_COURSES = [
+      // ---------------- 100 LEVEL HARMATTAN ----------------
+      {
+        code: "MTH 101",
+        title: "Elementary Mathematics I (Algebra & Trigonometry)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 4,
+        description: "Set theory, real number system, mathematical induction, sequences & series, quadratic equations, binomial theorem, complex numbers, and circular trigonometry.",
+        formulas: [
+          { name: "Binomial General Term", expr: "T_{r+1} = ^nC_r x^{n-r} y^r" },
+          { name: "De Moivre's Theorem", expr: "[r(cos θ + i sin θ)]^n = r^n (cos nθ + i sin nθ)" },
+          { name: "Sum of Geometric Series", expr: "S_n = a(1 - r^n)/(1 - r),  S_∞ = a/(1 - r) for |r| < 1" },
+          { name: "Trigonometric Identity", expr: "sin(A ± B) = sin A cos B ± cos A sin B;  cos 2A = 1 - 2sin²A" }
+        ],
+        flashcards: [
+          { q: "State De Moivre's Theorem for any integer n.", a: "(cos θ + i sin θ)^n = cos(nθ) + i sin(nθ)." },
+          { q: "What is the condition for a quadratic equation ax² + bx + c = 0 to have equal roots?", a: "The discriminant Δ = b² - 4ac = 0." },
+          { q: "Find the modulus of the complex number z = 3 - 4i.", a: "|z| = √(3² + (-4)²) = √(9 + 16) = 5." },
+          { q: "What is the sum to infinity of a geometric progression with first term a and |r| < 1?", a: "S_∞ = a / (1 - r)." }
+        ],
+        cbtQuestions: [
+          {
+            id: "mth101_1",
+            question: "Find the coefficient of x³ in the binomial expansion of (1 + 2x)⁵.",
+            options: ["40", "80", "10", "160"],
+            answer: 1,
+            explanation: "T₄ = ⁵C₃ (1)² (2x)³ = 10 × 1 × 8x³ = 80x³. Thus the coefficient is 80."
+          },
+          {
+            id: "mth101_2",
+            question: "If z₁ = 2 + 3i and z₂ = 4 - i, evaluate z₁ / z₂.",
+            options: ["(5 + 14i)/17", "(11 + 10i)/17", "(5 - 14i)/15", "(8 + 10i)/17"],
+            answer: 0,
+            explanation: "Multiply numerator and denominator by conjugate (4 + i): (2+3i)(4+i)/(16+1) = (8 + 2i + 12i - 3)/17 = (5 + 14i)/17."
+          },
+          {
+            id: "mth101_3",
+            question: "The 3rd term of a G.P. is 12 and the 6th term is 96. Find the common ratio r.",
+            options: ["3", "2", "4", "1.5"],
+            answer: 1,
+            explanation: "ar⁵ / ar² = 96 / 12 ⇒ r³ = 8 ⇒ r = 2."
+          },
+          {
+            id: "mth101_4",
+            question: "Solve for x in the interval 0° ≤ x ≤ 360°: 2sin²x - sin x - 1 = 0.",
+            options: ["90°, 210°, 330°", "30°, 150°, 270°", "60°, 120°, 270°", "0°, 90°, 180°"],
+            answer: 0,
+            explanation: "(2sin x + 1)(sin x - 1) = 0 ⇒ sin x = 1 (x = 90°) or sin x = -1/2 (x = 210°, 330°)."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "Prove by Mathematical Induction that 1 + 3 + 5 + ... + (2n - 1) = n² for all positive integers n ≥ 1. (FUTO 2022/2023 Harmattan Exam - 10 Marks)",
+            markingGuide: "• Step 1 (Base Case, n = 1): LHS = 2(1) - 1 = 1; RHS = 1² = 1. Holds for n = 1. [2 Marks]\n• Step 2 (Inductive Hypothesis): Assume true for n = k, i.e., 1 + 3 + ... + (2k - 1) = k². [2 Marks]\n• Step 3 (Inductive Step, n = k + 1): Add the (k+1)th term (2k + 1) to both sides:\n  LHS = [1 + 3 + ... + (2k - 1)] + (2k + 1) = k² + 2k + 1 = (k + 1)² = RHS. [4 Marks]\n• Conclusion: By principle of mathematical induction, the formula holds for all n ∈ ℤ⁺. [2 Marks]"
+          }
+        ]
+      },
+      {
+        code: "MTH 103",
+        title: "Elementary Mathematics III (Vectors, Geometry & Calculus)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Vector algebra, dot and cross products, direction cosines, coordinate geometry of straight lines & circles, limits, differentiation, and basic integration.",
+        formulas: [
+          { name: "Dot Product", expr: "A · B = A_x B_x + A_y B_y + A_z B_z = |A||B| cos θ" },
+          { name: "Cross Product", expr: "A × B = (A_y B_z - A_z B_y)i - (A_x B_z - A_z B_x)j + (A_x B_y - A_y B_x)k" },
+          { name: "Unit Vector", expr: "û = A / |A|" },
+          { name: "Circle Equation", expr: "(x - h)² + (y - k)² = r²;  x² + y² + 2gx + 2fy + c = 0" }
+        ],
+        flashcards: [
+          { q: "When are two non-zero vectors A and B perpendicular (orthogonal)?", a: "When their scalar (dot) product is zero: A · B = 0." },
+          { q: "What does |A × B| represent geometrically?", a: "The area of the parallelogram formed by vectors A and B." },
+          { q: "Find the derivative of y = ln(3x² + 5) with respect to x.", a: "dy/dx = 6x / (3x² + 5)." },
+          { q: "What is the centre and radius of x² + y² - 6x + 4y - 12 = 0?", a: "Centre = (3, -2), Radius r = √(3² + (-2)² - (-12)) = √25 = 5." }
+        ],
+        cbtQuestions: [
+          {
+            id: "mth103_1",
+            question: "Find the value of p for which vectors A = 2i + pj + k and B = 4i - 2j - 2k are perpendicular.",
+            options: ["3", "4", "-3", "2"],
+            answer: 0,
+            explanation: "For perpendicular vectors, A · B = 0 ⇒ (2)(4) + (p)(-2) + (1)(-2) = 0 ⇒ 8 - 2p - 2 = 0 ⇒ 2p = 6 ⇒ p = 3."
+          },
+          {
+            id: "mth103_2",
+            question: "Evaluate lim (x → 2) [(x² - 4) / (x - 2)].",
+            options: ["0", "2", "4", "Undefined"],
+            answer: 2,
+            explanation: "Factor numerator: (x - 2)(x + 2)/(x - 2) = x + 2. As x → 2, limit = 2 + 2 = 4."
+          },
+          {
+            id: "mth103_3",
+            question: "Find the unit vector in the direction of V = 2i - 3j + 6k.",
+            options: ["(2i - 3j + 6k)/7", "(2i - 3j + 6k)/49", "(2i - 3j + 6k)/√11", "(2i + 3j + 6k)/7"],
+            answer: 0,
+            explanation: "|V| = √(2² + (-3)² + 6²) = √(4 + 9 + 36) = √49 = 7. Thus û = (2i - 3j + 6k)/7."
+          },
+          {
+            id: "mth103_4",
+            question: "Differentiate y = x³ sin(2x) with respect to x.",
+            options: ["3x² cos(2x)", "3x² sin(2x) + 2x³ cos(2x)", "6x² cos(2x)", "3x² sin(2x) - 2x³ cos(2x)"],
+            answer: 1,
+            explanation: "By Product Rule: dy/dx = (3x²)sin(2x) + x³(2cos(2x)) = 3x² sin(2x) + 2x³ cos(2x)."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "Given A = 3i - j + 2k and B = i + 2j - 4k, find: (a) A × B, (b) a unit vector perpendicular to both A and B, and (c) the area of the triangle having A and B as adjacent sides. (FUTO MTH 103 PQ - 12 Marks)",
+            markingGuide: "• (a) Determinant expansion: i((-1)(-4) - (2)(2)) - j((3)(-4) - (2)(1)) + k((3)(2) - (-1)(1)) = 0i + 14j + 7k = 14j + 7k. [5 Marks]\n• (b) Magnitude |A × B| = √(0² + 14² + 7²) = √245 = 7√5. Unit vector û = (14j + 7k)/(7√5) = (2j + k)/√5. [4 Marks]\n• (c) Area of triangle = ½ |A × B| = (7√5)/2 sq. units. [3 Marks]"
+          }
+        ]
+      },
+      {
+        code: "PHY 101",
+        title: "General Physics I (Mechanics & Properties of Matter)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Dimensional analysis, kinematics, Newton's laws, work-energy-power, rotational dynamics, gravitation, elasticity (Young's modulus), and fluid statics/Bernoulli's equation.",
+        formulas: [
+          { name: "Projectile Range", expr: "R = (u² sin 2θ) / g;   H_max = (u² sin²θ) / (2g)" },
+          { name: "Bernoulli's Equation", expr: "P + ½ρv² + ρgh = constant" },
+          { name: "Young's Modulus", expr: "E = Stress / Strain = (F / A) / (ΔL / L₀)" },
+          { name: "Orbital Velocity", expr: "v = √(GM / r)" }
+        ],
+        flashcards: [
+          { q: "What are the dimensions of Viscosity (η)?", a: "[M L⁻¹ T⁻¹] (since F = 6πηrv)." },
+          { q: "At what launch angle is horizontal projectile range maximized on level ground?", a: "θ = 45° (where sin 2θ = sin 90° = 1)." },
+          { q: "State Bernoulli's Principle for an incompressible, non-viscous fluid.", a: "In steady streamline flow, the sum of static pressure, kinetic energy per unit volume, and potential energy per unit volume remains constant." }
+        ],
+        cbtQuestions: [
+          {
+            id: "phy101_1",
+            question: "A projectile is fired at 30° to the horizontal with speed 40 m/s. Calculate its maximum height (g = 10 m/s²).",
+            options: ["20 m", "40 m", "80 m", "10 m"],
+            answer: 0,
+            explanation: "H = (u² sin²θ)/(2g) = (40² × (0.5)²)/(2 × 10) = (1600 × 0.25)/20 = 400/20 = 20 m."
+          },
+          {
+            id: "phy101_2",
+            question: "Which of the following pairs of physical quantities have identical dimensions?",
+            options: ["Force and Power", "Impulse and Linear Momentum", "Work and Pressure", "Torque and Angular Momentum"],
+            answer: 1,
+            explanation: "Both Impulse (F·t) and Momentum (m·v) have dimensions [M L T⁻¹]."
+          },
+          {
+            id: "phy101_3",
+            question: "If the radius of a pipe narrows to half its original radius during steady incompressible flow, the fluid velocity increases by a factor of:",
+            options: ["2", "4", "8", "16"],
+            answer: 1,
+            explanation: "By Continuity Equation A₁v₁ = A₂v₂ ⇒ πr₁²v₁ = π(r₁/2)²v₂ ⇒ v₂ = 4v₁."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "Derive the expression for the escape velocity v_e from the surface of a planet of mass M and radius R. Calculate v_e for Earth (g = 9.8 m/s², R = 6.4 × 10⁶ m). (10 Marks)",
+            markingGuide: "• Conservation of Energy: ½mv_e² - GMm/R = 0 ⇒ v_e = √(2GM/R). [5 Marks]\n• Substitute GM = gR² ⇒ v_e = √(2gR). [2 Marks]\n• Numerical Substitution: v_e = √(2 × 9.8 × 6.4 × 10⁶) = √(1.2544 × 10⁸) = 11,200 m/s = 11.2 km/s. [3 Marks]"
+          }
+        ]
+      },
+      {
+        code: "CHM 101",
+        title: "General Chemistry I (Physical & Inorganic)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Stoichiometry, atomic structure, chemical bonding, thermochemistry, chemical equilibrium, acids/bases, and electrochemistry.",
+        formulas: [
+          { name: "Ideal Gas Law", expr: "PV = nRT   (R = 0.0821 L·atm/mol·K = 8.314 J/mol·K)" },
+          { name: "pH & Buffer", expr: "pH = -log₁₀[H⁺];   pH = pKₐ + log([A⁻]/[HA])" }
+        ],
+        flashcards: [
+          { q: "State Hess's Law of Constant Heat Summation.", a: "The total enthalpy change of a reaction is independent of the pathway taken, provided initial and final conditions are identical." },
+          { q: "What is the hybridization of carbon in methane (CH₄) vs ethene (C₂H₄)?", a: "sp³ in CH₄ (tetrahedral); sp² in C₂H₄ (trigonal planar)." }
+        ],
+        cbtQuestions: [
+          {
+            id: "chm101_1",
+            question: "Calculate the pH of a 0.005 M H₂SO₄ solution assuming complete dissociation.",
+            options: ["2.30", "2.00", "3.00", "1.70"],
+            answer: 1,
+            explanation: "[H⁺] = 2 × 0.005 = 0.01 M = 10⁻² M ⇒ pH = -log₁₀(10⁻²) = 2.00."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "Explain the effect of increasing pressure and temperature on the Haber process: N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = -92.4 kJ/mol. (8 Marks)",
+            markingGuide: "• Pressure: 4 moles of gas on reactants side vs 2 moles on products side. Increasing pressure shifts equilibrium right, favoring NH₃ yield. [4 Marks]\n• Temperature: Forward reaction is exothermic (ΔH < 0). Increasing temperature shifts equilibrium left, reducing yield. [4 Marks]"
+          }
+        ]
+      },
+      {
+        code: "ENG 101",
+        title: "Workshop Practice I",
+        level: "100L",
+        semester: "Harmattan",
+        units: 1,
+        description: "SEET central workshop safety, fitting, carpentry, sheet metal work, welding basics, and hand tools identification.",
+        formulas: [{ name: "Workshop Safety Rule", expr: "PPE First: Safety boots, goggles, workshop coat, zero loose clothing" }],
+        flashcards: [{ q: "What instrument is used to measure internal and external diameters to 0.02 mm accuracy?", a: "Vernier Caliper." }],
+        cbtQuestions: [{ id: "eng101_1", question: "Which file cut is best suited for rapid removal of soft metals like aluminum?", options: ["Single-cut file", "Rasp-cut file", "Double-cut bastard file", "Dead-smooth file"], answer: 2, explanation: "A double-cut bastard file provides fast stock removal during rough fitting." }],
+        theoryQuestions: [{ question: "List five mandatory safety precautions observed in the FUTO SEET Mechanical Workshop.", markingGuide: "• Wear protective goggles during grinding/drilling; wear steel-toe boots; avoid loose sleeves/ties; never clean swarf with bare hands; isolate power before changing bits." }]
+      },
+      {
+        code: "ENG 103",
+        title: "Engineering Drawing I",
+        level: "100L",
+        semester: "Harmattan",
+        units: 1,
+        description: "Drawing instruments, lettering, dimensioning, orthographic projections (1st & 3rd angle), isometric views, and conic sections.",
+        formulas: [{ name: "Projection Standard", expr: "First Angle (European/Nigerian Standard) vs Third Angle (US)" }],
+        flashcards: [{ q: "In First Angle Orthographic Projection, where is the Plan (Top View) placed relative to the Front Elevation?", a: "Directly BELOW the Front Elevation." }],
+        cbtQuestions: [{ id: "eng103_1", question: "Which pencil grade is hardest and best for light construction lines?", options: ["2B", "HB", "4H", "B"], answer: 2, explanation: "4H has higher clay-to-graphite ratio, producing fine, faint construction lines." }],
+        theoryQuestions: [{ question: "Distinguish clearly between First Angle and Third Angle Orthographic Projections with symbol sketches.", markingGuide: "• First Angle: Object lies between observer and projection plane; Plan is below Front Elevation. [4 Marks]\n• Third Angle: Projection plane lies between observer and object; Plan is above Front Elevation. [4 Marks]" }]
+      },
+      {
+        code: "GET 101",
+        title: "Engineer in Society",
+        level: "100L",
+        semester: "Harmattan",
+        units: 1,
+        description: "History of engineering, engineering branches, COREN & NSE regulation in Nigeria, ethics, and sustainable development.",
+        formulas: [{ name: "Regulatory Bodies", expr: "COREN (Council for the Regulation of Engineering in Nigeria) & NSE" }],
+        flashcards: [{ q: "What does COREN stand for in Nigeria?", a: "Council for the Regulation of Engineering in Nigeria." }],
+        cbtQuestions: [{ id: "get101_1", question: "Which Nigerian body is legally empowered to register and regulate engineering personnel and firms?", options: ["NSE", "COREN", "NUC", "SPE"], answer: 1, explanation: "COREN is the statutory regulatory body established by Decree 55 of 1970 (amended)." }],
+        theoryQuestions: [{ question: "Outline four ethical responsibilities of a Petroleum Engineer operating in the Niger Delta.", markingGuide: "• Environmental stewardship & oil spill prevention; public health & host community safety; truthful reporting of reserves/test data; compliance with NUPRC/DPR regulations." }]
+      },
+      {
+        code: "GST 111",
+        title: "Communication in English I",
+        level: "100L",
+        semester: "Harmattan",
+        units: 2,
+        description: "Study skills, listening comprehension, parts of speech, concord, paragraph development, and technical report foundations.",
+        formulas: [{ name: "SQ3R Reading Method", expr: "Survey, Question, Read, Recite, Review" }],
+        flashcards: [{ q: "What does SQ3R stand for in effective study skills?", a: "Survey, Question, Read, Recite, Review." }],
+        cbtQuestions: [{ id: "gst111_1", question: "Choose the correct verb: 'Neither the drilling engineer nor the mud loggers ___ on site.'", options: ["was", "were", "is", "has been"], answer: 1, explanation: "With 'neither...nor', the verb agrees with the nearer subject ('mud loggers' - plural)." }],
+        theoryQuestions: [{ question: "Explain three barriers to effective listening in a large university lecture hall and how to overcome them.", markingGuide: "• Physical noise/acoustics, psychological distraction, and semantic/technical jargon overload." }]
+      },
+
+      // ---------------- 100 LEVEL RAIN ----------------
+      {
+        code: "MTH 102",
+        title: "Elementary Mathematics II (Calculus & Differential Equations)",
+        level: "100L",
+        semester: "Rain",
+        units: 4,
+        description: "Techniques of integration, definite integrals, areas & volumes of revolution, partial fractions, and first-order differential equations.",
+        formulas: [
+          { name: "Integration by Parts", expr: "∫ u dv = uv - ∫ v du" },
+          { name: "Integrating Factor (1st Order Linear)", expr: "dy/dx + P(x)y = Q(x)  ⇒  I.F. = e^{∫ P(x)dx}" }
+        ],
+        flashcards: [{ q: "Evaluate ∫ (1/x) dx.", a: "ln|x| + C." }],
+        cbtQuestions: [{ id: "mth102_1", question: "Evaluate ∫₀² (3x² + 2x) dx.", options: ["12", "10", "8", "14"], answer: 0, explanation: "[x³ + x²]₀² = (8 + 4) - 0 = 12." }],
+        theoryQuestions: [{ question: "Solve the differential equation dy/dx + 2y = e^{-x} given y(0) = 2.", markingGuide: "• I.F. = e^{2x}. Multiply through: d/dx(y e^{2x}) = e^x ⇒ y e^{2x} = e^x + C ⇒ y = e^{-x} + C e^{-2x}. At x=0, 2 = 1 + C ⇒ C = 1." }]
+      },
+      {
+        code: "PHY 102",
+        title: "General Physics II (Electricity, Magnetism & Waves)",
+        level: "100L",
+        semester: "Rain",
+        units: 3,
+        description: "Electrostatics, Gauss's law, capacitors, DC circuits, Kirchhoff's rules, magnetic fields, electromagnetic induction, and optics.",
+        formulas: [{ name: "Capacitors in Series", expr: "1/C_eq = 1/C₁ + 1/C₂" }, { name: "Faraday's Law", expr: "ε = -N (dΦ_B / dt)" }],
+        flashcards: [{ q: "State Lenz's Law.", a: "The direction of an induced EMF/current opposes the change in magnetic flux that produces it." }],
+        cbtQuestions: [{ id: "phy102_1", question: "Two resistors 6 Ω and 3 Ω are connected in parallel across a 12 V battery. Find total current.", options: ["6 A", "2 A", "4 A", "1.33 A"], answer: 0, explanation: "R_eq = (6×3)/(6+3) = 2 Ω. I = V/R = 12/2 = 6 A." }],
+        theoryQuestions: [{ question: "State Kirchhoff's Junction and Loop Rules and identify the conservation laws they represent.", markingGuide: "• Junction rule (ΣI = 0): Conservation of electric charge. Loop rule (ΣV = 0): Conservation of energy." }]
+      },
+      {
+        code: "CHM 102",
+        title: "General Chemistry II (Organic Chemistry)",
+        level: "100L",
+        semester: "Rain",
+        units: 3,
+        description: "Hydrocarbons (alkanes, alkenes, alkynes, aromatics), petroleum fractional distillation, functional groups, isomerism, and reaction mechanisms.",
+        formulas: [{ name: "Alkanes General Formula", expr: "C_n H_{2n+2}" }, { name: "Octane Rating", expr: "Iso-octane (100) vs n-heptane (0)" }],
+        flashcards: [{ q: "Why is CHM 102 foundational to Petroleum Engineering?", a: "Crude oil and natural gas are complex mixtures of aliphatic, naphthenic, and aromatic hydrocarbons." }],
+        cbtQuestions: [{ id: "chm102_1", question: "Which hydrocarbon series has the general formula C_n H_{2n-2}?", options: ["Alkanes", "Alkenes", "Alkynes", "Cycloalkanes"], answer: 2, explanation: "Alkynes contain a carbon-carbon triple bond and follow C_n H_{2n-2}." }],
+        theoryQuestions: [{ question: "Explain catalytic cracking in petroleum refining and why it is economically vital.", markingGuide: "• Breaks high-boiling heavy gas oils into high-octane gasoline and light olefins using zeolite catalysts at ~500°C." }]
+      },
+      {
+        code: "CSC 102",
+        title: "Introduction to Computer Programming",
+        level: "100L",
+        semester: "Rain",
+        units: 2,
+        description: "Algorithms, flowcharts, Python/C++ fundamentals, loops, arrays, and numerical problem-solving for engineers.",
+        formulas: [{ name: "Algorithm Complexity", expr: "Input → Process → Output" }],
+        flashcards: [{ q: "What is a flowchart diamond symbol used for?", a: "Decision / Conditional branching (if/else)." }],
+        cbtQuestions: [{ id: "csc102_1", question: "Which loop executes at least once even if the condition is initially false?", options: ["for loop", "while loop", "do-while loop", "foreach loop"], answer: 2, explanation: "A do-while loop checks the condition after executing the loop body." }],
+        theoryQuestions: [{ question: "Write an algorithm to compute hydrostatic mud pressure P = 0.052 × MW × TVD for N wells.", markingGuide: "• Read N; loop i = 1 to N; read MW, TVD; compute P = 0.052 * MW * TVD; print P." }]
+      },
+
+      // ---------------- 200 LEVEL ----------------
+      {
+        code: "PET 201",
+        title: "Introduction to Oil & Gas Industry",
+        level: "200L",
+        semester: "Harmattan",
+        units: 2,
+        description: "History of petroleum exploration in Nigeria (Oloibiri 1956), upstream, midstream, and downstream sectors, OPEC, NNPC Ltd, and PIA 2021.",
+        formulas: [{ name: "1 Barrel of Oil", expr: "1 bbl = 42 US Gallons = 158.987 Liters ≈ 5.615 ft³" }],
+        flashcards: [
+          { q: "Where and when was commercial oil first discovered in Nigeria?", a: "Oloibiri (present-day Bayelsa State) in 1956 by Shell-BP." },
+          { q: "Distinguish between Upstream, Midstream, and Downstream sectors.", a: "Upstream: Exploration & Production (E&P); Midstream: Pipeline/LNG transport & storage; Downstream: Refining & petrochemical marketing." }
+        ],
+        cbtQuestions: [
+          { id: "pet201_1", question: "How many US gallons make 1 standard oilfield barrel (bbl)?", options: ["35 gallons", "42 gallons", "50 gallons", "159 gallons"], answer: 1, explanation: "1 standard oilfield barrel equals exactly 42 US gallons (approx. 159 liters)." },
+          { id: "pet201_2", question: "Which Nigerian legislation overhauled petroleum governance and established NUPRC and NMDPRA?", options: ["Petroleum Act 1969", "PIA 2021", "Land Use Act 1978", "Local Content Act 2010"], answer: 1, explanation: "The Petroleum Industry Act (PIA) 2021 created NUPRC (upstream) and NMDPRA (midstream/downstream)." }
+        ],
+        theoryQuestions: [{ question: "Discuss the functions of NUPRC and NMDPRA under Nigeria's Petroleum Industry Act (PIA) 2021. (10 Marks)", markingGuide: "• NUPRC: Technical and commercial regulation of upstream petroleum operations, acreage licensing, reserves accounting. [5 Marks]\n• NMDPRA: Technical and commercial regulation of midstream and downstream gas/refining/retail operations. [5 Marks]" }]
+      },
+      {
+        code: "PET 202",
+        title: "Introduction to Petroleum Engineering",
+        level: "200L",
+        semester: "Rain",
+        units: 2,
+        description: "Origin and migration of hydrocarbons, petroleum traps (structural & stratigraphic), rotary drilling overview, reservoir rock & fluid properties.",
+        formulas: [
+          { name: "Porosity (φ)", expr: "φ = (V_pore / V_bulk) × 100%" },
+          { name: "Hydrostatic Pressure (Field Units)", expr: "P_h (psi) = 0.052 × MW (ppg) × TVD (ft)" }
+        ],
+        flashcards: [
+          { q: "What are the 5 essential elements of a working petroleum system?", a: "1. Source Rock, 2. Migration Pathway, 3. Reservoir Rock, 4. Seal (Cap) Rock, 5. Trap (with proper timing)." },
+          { q: "Differentiate between Effective Porosity and Total Porosity.", a: "Effective porosity measures only interconnected pore spaces capable of transmitting fluids; total porosity includes isolated pores." }
+        ],
+        cbtQuestions: [
+          { id: "pet202_1", question: "Calculate the hydrostatic pressure at a True Vertical Depth (TVD) of 8,000 ft with a mud weight of 10.5 ppg.", options: ["4,368 psi", "4,160 psi", "5,200 psi", "3,890 psi"], answer: 0, explanation: "P_h = 0.052 × 10.5 × 8000 = 4,368 psi." },
+          { id: "pet202_2", question: "Which of the following is a structural hydrocarbon trap?", options: ["Pinch-out", "Unconformity", "Anticline", "Reef limestone"], answer: 2, explanation: "Anticlines and fault traps are structural traps caused by tectonic deformation." }
+        ],
+        theoryQuestions: [{ question: "Explain the five geological requirements necessary for commercial hydrocarbon accumulation in the Niger Delta basin. (10 Marks)", markingGuide: "• Source rock (Akata Formation shales), Reservoir rock (Agbada Formation sandstones), Seal/Cap rock (intra-formational shales), Trap (rollover anticlines & growth faults), and Thermal maturation/migration timing." }]
+      },
+      {
+        code: "GET 204",
+        title: "Engineering Thermodynamics I",
+        level: "200L",
+        semester: "Rain",
+        units: 3,
+        description: "First & Second Laws of Thermodynamics, pure substances, steam tables, ideal/real gases, and Carnot efficiency.",
+        formulas: [{ name: "First Law (Closed System)", expr: "Q - W = ΔU" }, { name: "Carnot Efficiency", expr: "η_th = 1 - (T_L / T_H)   (T in Kelvin)" }],
+        flashcards: [{ q: "What is the Carnot efficiency of a heat engine operating between 600 K and 300 K?", a: "η = 1 - (300/600) = 0.50 = 50%." }],
+        cbtQuestions: [{ id: "get204_1", question: "In an adiabatic process, which quantity is zero?", options: ["Work transfer (W)", "Heat transfer (Q)", "Internal energy change (ΔU)", "Temperature change (ΔT)"], answer: 1, explanation: "An adiabatic process involves zero heat transfer across the system boundary (Q = 0)." }],
+        theoryQuestions: [{ question: "State the Kelvin-Planck and Clausius statements of the Second Law of Thermodynamics.", markingGuide: "• Kelvin-Planck: No cyclic heat engine can convert all absorbed heat into work. Clausius: Heat cannot spontaneously flow from a colder body to a hotter body." }]
+      },
+      {
+        code: "GEY 201",
+        title: "Physical Geology for Engineers",
+        level: "200L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Earth structure, mineralogy, igneous/sedimentary/metamorphic rocks, stratigraphy of the Niger Delta (Akata, Agbada, Benin formations).",
+        formulas: [{ name: "Niger Delta Stratigraphy (Top → Bottom)", expr: "Benin Fm (Continental Sands) → Agbada Fm (Paralic Reservoir) → Akata Fm (Marine Source Shale)" }],
+        flashcards: [{ q: "Which Niger Delta formation contains the main hydrocarbon-producing sandstone reservoirs?", a: "The Agbada Formation (paralic alternating sands and shales)." }],
+        cbtQuestions: [{ id: "gey201_1", question: "Arrange the three formations of the Niger Delta from youngest (top) to oldest (bottom):", options: ["Benin, Agbada, Akata", "Akata, Agbada, Benin", "Agbada, Benin, Akata", "Benin, Akata, Agbada"], answer: 0, explanation: "Benin (top freshwater sands), Agbada (middle reservoir sands/shales), Akata (deep marine overpressured shales)." }],
+        theoryQuestions: [{ question: "Describe the lithology and petroleum significance of the three formations of the Niger Delta.", markingGuide: "• Benin Formation: Massive continental sands (aquifer). Agbada Formation: Interbedded sands & shales (primary hydrocarbon reservoirs & seals). Akata Formation: Thick marine shales (main source rock)." }]
+      },
+
+      // ---------------- 300 LEVEL ----------------
+      {
+        code: "PET 301",
+        title: "Drilling Technology I",
+        level: "300L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Rotary drilling rig components (hoisting, rotating, circulating, power, BOP systems), drill string design, drill bits (roller cone & PDC), and directional drilling.",
+        formulas: [
+          { name: "Hook Load & Derrick Load", expr: "F_derrick = W_hook × (n + 2) / n   (for n lines strung)" },
+          { name: "Mechanical Advantage (Block & Tackle)", expr: "MA = n   (number of lines supporting travelling block)" },
+          { name: "Neutral Point in Drill String", expr: "L_DC = (WOB × SF) / (W_dc × BF)" },
+          { name: "Buoyancy Factor (BF)", expr: "BF = 1 - (MW / 65.5)   (MW in ppg, steel = 65.5 ppg)" }
+        ],
+        flashcards: [
+          { q: "What are the 5 main systems of a rotary drilling rig?", a: "1. Power System, 2. Hoisting System, 3. Rotating System, 4. Circulating System, 5. Well Control (BOP) System." },
+          { q: "Why must the Neutral Point of tension/compression always lie inside the Drill Collars?", a: "Drill pipes are thin-walled and will buckle/fail rapidly under compressive weight-on-bit (WOB); heavy thick-walled drill collars provide WOB safely." },
+          { q: "Calculate the Buoyancy Factor (BF) for steel (65.5 ppg) in 13.1 ppg drilling mud.", a: "BF = 1 - (13.1 / 65.5) = 1 - 0.20 = 0.80." }
+        ],
+        cbtQuestions: [
+          {
+            id: "pet301_1",
+            question: "A drilling rig hoisting system has 8 lines strung between the crown block and travelling block. If the hook load is 240,000 lbs, what is the fast-line tension (neglecting friction)?",
+            options: ["30,000 lbs", "24,000 lbs", "40,000 lbs", "20,000 lbs"],
+            answer: 0,
+            explanation: "Neglecting friction, fast-line tension F_f = Hook Load / n = 240,000 / 8 = 30,000 lbs."
+          },
+          {
+            id: "pet301_2",
+            question: "What is the Buoyancy Factor (BF) for steel drill string in 12.0 ppg drilling fluid?",
+            options: ["0.817", "0.785", "0.850", "0.912"],
+            answer: 0,
+            explanation: "BF = 1 - (12.0 / 65.5) = 1 - 0.1832 = 0.8168 ≈ 0.817."
+          },
+          {
+            id: "pet301_3",
+            question: "Which component of the circulating system removes fine silt and clay solids (15–40 microns) from drilling mud?",
+            options: ["Shale shaker", "Desilter", "Degasser", "Mud hopper"],
+            answer: 1,
+            explanation: "Shale shakers remove coarse cuttings (>74 μm), desanders remove 40–74 μm, and desilters remove 15–40 μm."
+          },
+          {
+            id: "pet301_4",
+            question: "PDC (Polycrystalline Diamond Compact) drill bits fail rock primarily by:",
+            options: ["Crushing and chipping", "Shearing action", "Percussion hammering", "Thermal spalling"],
+            answer: 1,
+            explanation: "PDC fixed-cutter bits drill by scraping/shearing rock, whereas roller-cone bits crush and gouge."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "Calculate the minimum length of 8\" × 3\" drill collars (air weight = 147 lb/ft) needed to apply 35,000 lbs Weight-on-Bit (WOB) in a vertical well filled with 11.5 ppg mud, using a 15% safety factor. (FUTO PET 301 Exam - 12 Marks)",
+            markingGuide: "• Step 1: Buoyancy Factor BF = 1 - (11.5 / 65.5) = 1 - 0.1756 = 0.8244. [4 Marks]\n• Step 2: Required air weight of drill collars W_air = (WOB × SF) / BF = (35,000 × 1.15) / 0.8244 = 40,250 / 0.8244 = 48,823 lbs. [4 Marks]\n• Step 3: Length L_DC = W_air / W_dc = 48,823 / 147 = 332.1 ft (approx. 11 joints of 30 ft collars). [4 Marks]"
+          }
+        ]
+      },
+      {
+        code: "PET 302",
+        title: "Reservoir Engineering I",
+        level: "300L",
+        semester: "Rain",
+        units: 3,
+        description: "Fundamental reservoir rock & fluid properties, porosity, permeability, Darcy's law (linear & radial), capillary pressure, relative permeability, and volumetric STOIIP/GIIP.",
+        formulas: [
+          { name: "Darcy's Law (Linear Oilfield)", expr: "q = (0.001127 k A ΔP) / (μ L)" },
+          { name: "Darcy's Law (Radial Steady-State)", expr: "q = (0.00708 k h (P_e - P_wf)) / (μ B_o ln(r_e / r_w))" },
+          { name: "Volumetric STOIIP", expr: "N = (7758 A h φ (1 - S_wi)) / B_oi   (STB)" },
+          { name: "Isothermal Compressibility", expr: "c = -(1/V)(∂V/∂P)_T" }
+        ],
+        flashcards: [
+          { q: "Write the volumetric equation for Stock Tank Oil Initially In Place (STOIIP) in oilfield units.", a: "N = [7758 × A × h × φ × (1 - S_wi)] / B_oi  (where A is in acres, h in ft)." },
+          { q: "What is the oilfield constant in Radial Darcy's Law for oil flow?", a: "0.00708 (when q is in STB/day, k in mD, h in ft, P in psi, μ in cP)." },
+          { q: "Define Formation Volume Factor (B_o).", a: "B_o = Volume of oil (plus dissolved gas) at reservoir P & T divided by Volume of stock-tank oil at standard conditions (rb/STB)." }
+        ],
+        cbtQuestions: [
+          {
+            id: "pet302_1",
+            question: "An oil reservoir has Area = 640 acres, net pay h = 30 ft, porosity φ = 0.22, connate water saturation S_wi = 0.25, and B_oi = 1.25 rb/STB. Calculate STOIIP.",
+            options: ["19.67 MMSTB", "24.59 MMSTB", "14.75 MMSTB", "32.78 MMSTB"],
+            answer: 0,
+            explanation: "N = (7758 × 640 × 30 × 0.22 × 0.75) / 1.25 = 24,589,747 / 1.25 = 19,671,798 STB ≈ 19.67 MMSTB."
+          },
+          {
+            id: "pet302_2",
+            question: "In Darcy's equation, if fluid viscosity μ doubles while permeability k and pressure drawdown remain constant, the flow rate q will:",
+            options: ["Double", "Halve", "Quadruple", "Remain unchanged"],
+            answer: 1,
+            explanation: "Flow rate q is inversely proportional to viscosity μ (q ∝ 1/μ)."
+          },
+          {
+            id: "pet302_3",
+            question: "Which of the following causes the Klinkenberg effect in laboratory gas permeability measurements?",
+            options: ["Gas slippage along pore walls at low pressure", "Turbulent non-Darcy flow", "Clay swelling", "Capillary end effect"],
+            answer: 0,
+            explanation: "At low mean pressures, gas molecules slip along pore walls, giving an apparent permeability higher than true liquid permeability."
+          }
+        ],
+        theoryQuestions: [
+          {
+            question: "State the assumptions underlying the steady-state radial form of Darcy's Law and calculate the oil production rate for a well with k = 120 mD, h = 40 ft, P_e = 3,200 psi, P_wf = 2,400 psi, μ_o = 1.5 cP, B_o = 1.20 rb/STB, r_e = 1,000 ft, and r_w = 0.35 ft. (12 Marks)",
+            markingGuide: "• Assumptions: Single-phase, incompressible, laminar flow, homogeneous & isotropic rock, constant pressure outer boundary. [4 Marks]\n• Formula: q = [0.00708 × k × h × (P_e - P_wf)] / [μ_o × B_o × ln(r_e / r_w)]. [3 Marks]\n• Calculation: ln(1000/0.35) = ln(2857.14) = 7.9576. Numerator = 0.00708 × 120 × 40 × 800 = 27,187.2. Denominator = 1.5 × 1.20 × 7.9576 = 14.324. q = 1,898 STB/day. [5 Marks]"
+          }
+        ]
+      },
+      {
+        code: "PET 304",
+        title: "Drilling Fluid Technology",
+        level: "300L",
+        semester: "Rain",
+        units: 2,
+        description: "Functions of drilling fluids, water-based & oil-based muds, Bingham Plastic rheology (PV, YP), API filtration loss, and mud weighting calculations (Barite).",
+        formulas: [
+          { name: "Plastic Viscosity (PV)", expr: "PV (cP) = θ₆₀₀ - θ₃₀₀" },
+          { name: "Yield Point (YP)", expr: "YP (lb/100ft²) = θ₃₀₀ - PV" },
+          { name: "Barite Weighting Formula", expr: "W_barite (lb/bbl) = 1470 × (MW₂ - MW₁) / (35 - MW₂)" }
+        ],
+        flashcards: [
+          { q: "How are Plastic Viscosity (PV) and Yield Point (YP) computed from a Fann V-G viscometer?", a: "PV = θ₆₀₀ - θ₃₀₀ (in cP); YP = θ₃₀₀ - PV (in lb/100 ft²)." },
+          { q: "What is the primary weighting agent added to increase drilling mud density?", a: "Barite (Barium Sulfate, BaSO₄, specific gravity ~ 4.2)." }
+        ],
+        cbtQuestions: [
+          {
+            id: "pet304_1",
+            question: "A Fann viscometer gives θ₆₀₀ = 68 and θ₃₀₀ = 42. Determine the Plastic Viscosity (PV) and Yield Point (YP).",
+            options: ["PV = 26 cP, YP = 16 lb/100ft²", "PV = 42 cP, YP = 26 lb/100ft²", "PV = 26 cP, YP = 42 lb/100ft²", "PV = 110 cP, YP = 16 lb/100ft²"],
+            answer: 0,
+            explanation: "PV = 68 - 42 = 26 cP; YP = 42 - 26 = 16 lb/100ft²."
+          }
+        ],
+        theoryQuestions: [{ question: "List six primary functions of drilling fluid in rotary drilling operations.", markingGuide: "• Carry cuttings to surface; control subsurface formation pressures; cool & lubricate bit/drill string; deposit thin impermeable filter cake; suspend cuttings when circulation stops; transmit hydraulic horsepower to bit." }]
+      },
+      {
+        code: "PET 306",
+        title: "Petroleum Production Engineering I",
+        level: "300L",
+        semester: "Rain",
+        units: 3,
+        description: "Well completions, perforation, Inflow Performance Relationship (IPR), Vogel's equation for two-phase flow, Productivity Index (PI), and Vertical Lift Performance (VLP).",
+        formulas: [
+          { name: "Productivity Index (PI)", expr: "J = q / (P_r - P_wf)   (STB/day/psi)" },
+          { name: "Vogel's Two-Phase IPR", expr: "q / q_max = 1 - 0.2(P_wf / P_r) - 0.8(P_wf / P_r)²" },
+          { name: "q_max from J (Saturated)", expr: "q_max = (J × P_r) / 1.8" }
+        ],
+        flashcards: [
+          { q: "When is Vogel's IPR equation used instead of the straight-line Productivity Index?", a: "When flowing bottomhole pressure P_wf falls below the bubble-point pressure P_b (two-phase oil & free gas flow)." },
+          { q: "What is the Physical Meaning of Productivity Index (J)?", a: "The stock-tank barrels of liquid produced per day per psi of pressure drawdown (STB/day/psi)." }
+        ],
+        cbtQuestions: [
+          {
+            id: "pet306_1",
+            question: "An undersaturated oil well produces 1,200 STB/day at P_wf = 2,200 psi when reservoir pressure P_r = 3,000 psi. Calculate its Productivity Index (J).",
+            options: ["1.5 STB/day/psi", "0.55 STB/day/psi", "2.0 STB/day/psi", "0.40 STB/day/psi"],
+            answer: 0,
+            explanation: "J = q / (P_r - P_wf) = 1200 / (3000 - 2200) = 1200 / 800 = 1.5 STB/day/psi."
+          },
+          {
+            id: "pet306_2",
+            question: "According to Vogel's IPR equation, if a saturated reservoir has q_max = 2,000 STB/day and P_r = 2,500 psi, what is the flow rate at P_wf = 1,250 psi?",
+            options: ["1,400 STB/day", "1,000 STB/day", "1,600 STB/day", "1,250 STB/day"],
+            answer: 0,
+            explanation: "P_wf/P_r = 0.5. q = 2000 × [1 - 0.2(0.5) - 0.8(0.25)] = 2000 × [1 - 0.1 - 0.2] = 2000 × 0.7 = 1,400 STB/day."
+          }
+        ],
+        theoryQuestions: [{ question: "Explain the concept of Nodal Analysis in a producing oil well and identify four common solution nodes.", markingGuide: "• Nodal analysis divides the production system into inflow (reservoir) and outflow (tubing/surface) at a chosen node where P_inflow = P_outflow. Common nodes: Bottomhole (Node 1), Wellhead (Node 2), Choke (Node 3), Separator (Node 4)." }]
+      },
+      {
+        code: "PET 308",
+        title: "Petrophysics & Formation Evaluation",
+        level: "300L",
+        semester: "Rain",
+        units: 2,
+        description: "Well logging principles (Gamma Ray, SP, Resistivity, Density, Neutron, Sonic) and Archie's water saturation equation.",
+        formulas: [
+          { name: "Archie's Equation", expr: "S_w^n = (a × R_w) / (φ^m × R_t)" },
+          { name: "Density Porosity", expr: "φ_D = (ρ_ma - ρ_b) / (ρ_ma - ρ_f)" }
+        ],
+        flashcards: [
+          { q: "Write Archie's Equation for clean sandstone water saturation S_w.", a: "S_w = [(a · R_w) / (φ^m · R_t)]^(1/n), typically a=1, m=2, n=2." },
+          { q: "Which open-hole log is primarily used to distinguish clean reservoir sands from radioactive shales?", a: "Gamma Ray (GR) log." }
+        ],
+        cbtQuestions: [{ id: "pet308_1", question: "Using Archie's equation (a=1, m=2, n=2), find S_w if φ = 0.20, R_w = 0.05 Ω·m, and R_t = 20 Ω·m.", options: ["25%", "50%", "12.5%", "35%"], answer: 0, explanation: "S_w² = (1 × 0.05) / (0.20² × 20) = 0.05 / (0.04 × 20) = 0.05 / 0.80 = 0.0625 ⇒ S_w = √0.0625 = 0.25 = 25%." }],
+        theoryQuestions: [{ question: "Explain how Neutron and Density logs are combined to detect gas-bearing zones ('Gas Crossover Effect').", markingGuide: "• Gas has low hydrogen index (low neutron porosity) and low bulk density (high density porosity), causing the two curves to cross over in gas sands." }]
+      },
+
+      // ---------------- 400 LEVEL ----------------
+      {
+        code: "PET 401",
+        title: "Drilling Technology II & Well Control",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Kick causes & warning signs, Shut-in Drill Pipe Pressure (SIDPP), Shut-in Casing Pressure (SICP), Kill Mud Weight (KMW), Driller's Method, Wait & Weight Method, and casing design.",
+        formulas: [
+          { name: "Formation Pore Pressure (Shut-in)", expr: "P_form = P_h(mud) + SIDPP" },
+          { name: "Kill Mud Weight (KMW)", expr: "KMW (ppg) = OMW + SIDPP / (0.052 × TVD)" },
+          { name: "Initial Circulating Pressure (ICP)", expr: "ICP = SCR + SIDPP" },
+          { name: "Final Circulating Pressure (FCP)", expr: "FCP = SCR × (KMW / OMW)" }
+        ],
+        flashcards: [
+          { q: "Why is SICP usually higher than SIDPP after shutting in a gas kick?", a: "Because gas influx in the annulus has a much lower density than the drilling mud inside the drill pipe, reducing annular hydrostatic pressure." },
+          { q: "Give the formula for Kill Mud Weight (KMW).", a: "KMW = Old Mud Weight + [SIDPP / (0.052 × TVD)]." }
+        ],
+        cbtQuestions: [
+          {
+            id: "pet401_1",
+            question: "A well at 10,000 ft TVD with 11.0 ppg mud takes a kick. After shut-in, SIDPP = 520 psi and SICP = 780 psi. Calculate the required Kill Mud Weight (KMW).",
+            options: ["12.0 ppg", "12.5 ppg", "11.5 ppg", "13.0 ppg"],
+            answer: 0,
+            explanation: "KMW = 11.0 + 520 / (0.052 × 10,000) = 11.0 + 520 / 520 = 12.0 ppg."
+          },
+          {
+            id: "pet401_2",
+            question: "Using Slow Circulating Rate pressure SCR = 600 psi, OMW = 11.0 ppg, KMW = 12.0 ppg, and SIDPP = 520 psi, find ICP and FCP.",
+            options: ["ICP = 1120 psi, FCP = 655 psi", "ICP = 1380 psi, FCP = 600 psi", "ICP = 1120 psi, FCP = 550 psi", "ICP = 600 psi, FCP = 655 psi"],
+            answer: 0,
+            explanation: "ICP = SCR + SIDPP = 600 + 520 = 1,120 psi. FCP = 600 × (12.0 / 11.0) = 654.5 ≈ 655 psi."
+          }
+        ],
+        theoryQuestions: [{ question: "Compare the Driller's Method and the Wait-and-Weight (Engineer's) Method of well control, stating two advantages of the Wait-and-Weight method.", markingGuide: "• Driller's Method circulates kick out first with old mud, then circulates kill mud (2 circulations). Wait-and-Weight pumps kill mud immediately (1 circulation), resulting in lower maximum casing shoe pressure and shorter choke exposure time." }]
+      },
+      {
+        code: "PET 403",
+        title: "Reservoir Engineering II (Material Balance & Decline Curves)",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        description: "General Material Balance Equation (Havlena-Odeh), reservoir drive mechanisms, water influx (Schilthuis/Van Everdingen-Hurst), and Arps decline curve analysis.",
+        formulas: [
+          { name: "General MBE", expr: "F = N [E_o + m E_g + E_{f,w}] + W_e B_w" },
+          { name: "Exponential Decline", expr: "q(t) = q_i e^{-D t};   N_p = (q_i - q) / D" }
+        ],
+        flashcards: [{ q: "List the 5 natural reservoir drive mechanisms in order of increasing typical recovery factor.", a: "1. Rock & Fluid Expansion, 2. Solution Gas Drive, 3. Gas Cap Drive, 4. Water Drive, 5. Gravity Drainage." }],
+        cbtQuestions: [{ id: "pet403_1", question: "Which reservoir drive mechanism typically exhibits the steepest decline in reservoir pressure with cumulative production?", options: ["Strong Water Drive", "Solution Gas Drive (Undersaturated)", "Gas Cap Drive", "Gravity Drainage"], answer: 1, explanation: "Undersaturated solution gas drive relies on slight liquid/rock expansion initially, causing rapid pressure drop." }],
+        theoryQuestions: [{ question: "Write out the Havlena-Odeh linear form of the Material Balance Equation for a volumetric undersaturated oil reservoir and show how STOIIP (N) is determined graphically.", markingGuide: "• F = N · E_o. Plotting cumulative withdrawal F against total expansion E_o yields a straight line through the origin with slope = N." }]
+      },
+      {
+        code: "PET 405",
+        title: "Natural Gas Engineering",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Real gas law (z-factor), Standing-Katz chart, pseudo-critical properties, gas deliverability (backpressure & LIT equations), gas dehydration (TEG), and LNG processing.",
+        formulas: [
+          { name: "Real Gas Law", expr: "P V = z n R T" },
+          { name: "Gas Formation Volume Factor", expr: "B_g = 0.02827 (z T / P)   (rcf/scf)" },
+          { name: "Rawlins-Schellhardt Deliverability", expr: "q_g = C (P_r² - P_wf²)^n" }
+        ],
+        flashcards: [{ q: "What liquid desiccant is most commonly used in Nigerian gas plants to dehydrate natural gas?", a: "Triethylene Glycol (TEG)." }],
+        cbtQuestions: [{ id: "pet405_1", question: "Calculate the gas formation volume factor B_g at P = 2,500 psia, T = 620 °R, and z = 0.85.", options: ["0.00596 rcf/scf", "0.0283 rcf/scf", "0.0142 rcf/scf", "0.0031 rcf/scf"], answer: 0, explanation: "B_g = 0.02827 × (0.85 × 620) / 2500 = 14.898 / 2500 = 0.00596 rcf/scf." }],
+        theoryQuestions: [{ question: "Explain hydrate formation in natural gas pipelines and three methods used to prevent it.", markingGuide: "• Hydrates are ice-like crystalline cages of water and light hydrocarbons forming at high pressure & low temp. Prevention: TEG dehydration, methanol/MEG injection, and line heating." }]
+      },
+      {
+        code: "PET 407",
+        title: "Petroleum Economics & Evaluation",
+        level: "400L",
+        semester: "Harmattan",
+        units: 2,
+        description: "Time value of money, Net Present Value (NPV), Internal Rate of Return (IRR), Payback Period, fiscal regimes (JV vs PSC in Nigeria), and risk analysis.",
+        formulas: [
+          { name: "Net Present Value (NPV)", expr: "NPV = Σ [CF_t / (1 + i)^t] - CAPEX" },
+          { name: "Decision Rule", expr: "Accept project if NPV > 0 and IRR > Hurdle Rate (MARR)" }
+        ],
+        flashcards: [{ q: "Distinguish between a Joint Venture (JV) and a Production Sharing Contract (PSC) in Nigeria.", a: "In JV, NNPC & IOC share CAPEX/OPEX and equity oil proportionally. In PSC (deep offshore), the contractor bears 100% exploration/development cost and recovers via Cost Oil, splitting Profit Oil." }],
+        cbtQuestions: [{ id: "pet407_1", question: "When comparing mutually exclusive oilfield development projects, which economic indicator is the most reliable primary decision metric?", options: ["Payback Period", "Net Present Value (NPV)", "Undiscounted Cash Flow", "Initial CAPEX"], answer: 1, explanation: "NPV directly measures net wealth creation in present value terms across the entire project life." }],
+        theoryQuestions: [{ question: "Explain the cascade of oil allocation in a Nigerian Deep Offshore Production Sharing Contract (PSC).", markingGuide: "• Gross Production → Royalty Oil → Cost Oil (CAPEX/OPEX recovery) → Tax Oil (PPT/Hydrocarbon Tax) → Profit Oil (split between NNPC/Federation and Contractor)." }]
+      },
+
+      // ---------------- 500 LEVEL ----------------
+      {
+        code: "PET 501",
+        title: "Enhanced Oil Recovery (EOR)",
+        level: "500L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Primary, secondary (waterflooding), and tertiary EOR methods: Miscible CO₂/hydrocarbon flooding, Chemical flooding (polymer, surfactant, ASP), and Thermal EOR (steam flooding, SAGD).",
+        formulas: [
+          { name: "Overall Recovery Efficiency", expr: "E_R = E_D × E_A × E_V" },
+          { name: "Mobility Ratio (M)", expr: "M = (k_rw / μ_w) / (k_ro / μ_o)   (Favorable when M ≤ 1)" }
+        ],
+        flashcards: [
+          { q: "What makes a waterflood Mobility Ratio (M) favorable?", a: "M ≤ 1, meaning the displacing water moves slower than or equal to the displaced oil, preventing viscous fingering." },
+          { q: "How does Polymer Flooding improve sweep efficiency?", a: "Water-soluble polymers (like HPAM) increase water viscosity, lowering the Mobility Ratio M." }
+        ],
+        cbtQuestions: [
+          { id: "pet501_1", question: "If displacement efficiency E_D = 0.65, areal sweep efficiency E_A = 0.75, and vertical sweep efficiency E_V = 0.80, compute overall recovery efficiency E_R.", options: ["39.0%", "73.3%", "48.8%", "52.0%"], answer: 0, explanation: "E_R = 0.65 × 0.75 × 0.80 = 0.39 = 39.0%." },
+          { id: "pet501_2", question: "Which EOR process is best suited for heavy, viscous crude oils (API < 15°)?", options: ["Steam flooding / Cyclic steam stimulation", "Miscible nitrogen injection", "Alkaline flooding", "Water-alternating-gas (WAG)"], answer: 0, explanation: "Thermal EOR dramatically reduces heavy oil viscosity via heat transfer." }
+        ],
+        theoryQuestions: [{ question: "Explain the three components of Alkaline-Surfactant-Polymer (ASP) chemical flooding and their synergistic roles.", markingGuide: "• Alkali reacts with naphthenic acids to form in-situ soap; Surfactant reduces oil-water interfacial tension (IFT) to ultra-low values (<10⁻³ mN/m); Polymer provides mobility control." }]
+      },
+      {
+        code: "PET 503",
+        title: "Petroleum Production Engineering III (Artificial Lift & Nodal Analysis)",
+        level: "500L",
+        semester: "Harmattan",
+        units: 3,
+        description: "Artificial lift selection & design: Continuous Gas Lift, Electrical Submersible Pumps (ESP), Sucker Rod Pumping, and multilateral/intelligent completions.",
+        formulas: [{ name: "Gas-Liquid Ratio (GLR)", expr: "GLR = Formation GOR + Injected GLR" }],
+        flashcards: [{ q: "How does Continuous Gas Lift increase oil production rate?", a: "High-pressure gas injected through gas-lift mandrels aerates the fluid column, reducing hydrostatic pressure gradient and lowering P_wf." }],
+        cbtQuestions: [{ id: "pet503_1", question: "Which artificial lift method is best suited for high-rate offshore wells (>5,000 bbl/day) with low GOR?", options: ["Sucker Rod Pump", "Electrical Submersible Pump (ESP)", "Plunger Lift", "Progressive Cavity Pump"], answer: 1, explanation: "ESPs handle very high liquid rates efficiently in offshore environments." }],
+        theoryQuestions: [{ question: "Compare Continuous Gas Lift and Electrical Submersible Pumps (ESP) for offshore Niger Delta fields.", markingGuide: "• Gas lift handles sand/high GOR well and uses surface compressors; ESP handles high liquid volumes with low gas fraction but requires workover rig for downhole pump replacement." }]
+      },
+      {
+        code: "PET 505",
+        title: "Nigerian Oil & Gas Mining Law & Policy",
+        level: "500L",
+        semester: "Harmattan",
+        units: 2,
+        description: "Petroleum Industry Act (PIA) 2021, PPL/PML licensing, Host Community Development Trusts (3% OPEX), gas flaring penalties, and NOGICD (Local Content) Act.",
+        formulas: [{ name: "PIA Host Community Trust", expr: "3% of Settlor's Annual Operating Expenditure (OPEX)" }],
+        flashcards: [{ q: "Under the PIA 2021, what percentage of annual OPEX must upstream companies contribute to the Host Community Development Trust?", a: "3% of the settlor's actual operating expenditure in the preceding calendar year." }],
+        cbtQuestions: [{ id: "pet505_1", question: "Under Nigeria's PIA 2021, which license replaces the former Oil Mining Lease (OML)?", options: ["Petroleum Exploration License (PEL)", "Petroleum Prospecting License (PPL)", "Petroleum Mining Lease (PML)", "Marginal Field License"], answer: 2, explanation: "Under PIA 2021: OPL → PPL (Petroleum Prospecting License), and OML → PML (Petroleum Mining Lease)." }],
+        theoryQuestions: [{ question: "Highlight four key fiscal and governance reforms introduced by Nigeria's Petroleum Industry Act (PIA) 2021.", markingGuide: "• Commercialization of NNPC Limited; creation of NUPRC & NMDPRA; replacement of PPT with Hydrocarbon Tax + CIT; mandatory 3% OPEX Host Community Development Trust." }]
+      },
+      {
+        code: "PET 507",
+        title: "Offshore Drilling & Production Operations",
+        level: "500L",
+        semester: "Rain",
+        units: 3,
+        description: "Offshore platforms (Fixed Jacket, Jack-up, Semi-submersible, Drillship, FPSO), marine risers, subsea BOPs, station keeping (mooring & dynamic positioning), and flow assurance.",
+        formulas: [{ name: "Riser Margin", expr: "Additional mud weight required to balance seawater column if marine riser disconnects" }],
+        flashcards: [{ q: "Which offshore drilling unit is used in ultra-deepwater (>7,500 ft) offshore Nigeria (e.g., Bonga, Egina)?", a: "Dynamically Positioned (DP) Drillships and 6th/7th Gen Semi-submersibles." }],
+        cbtQuestions: [{ id: "pet507_1", question: "In floating offshore drilling (semi-submersible/drillship), where is the Blowout Preventer (BOP) stack located?", options: ["On the drill floor", "On the seabed (subsea wellhead)", "Inside the moonpool", "At mean sea level"], answer: 1, explanation: "Floating rigs place the BOP stack on the ocean floor connected to the rig via a marine riser." }],
+        theoryQuestions: [{ question: "Explain the operating principles and water-depth limits of Jack-up rigs, Semi-submersibles, and FPSOs.", markingGuide: "• Jack-up: Bottom-supported legs up to ~400 ft water depth. Semi-submersible: Submerged pontoons for wave stability up to ~10,000 ft. FPSO: Floating Production, Storage and Offloading vessel ideal for deepwater fields lacking pipeline infrastructure." }]
+      }
+    ];
+
+    // Sample Note Presets for AI Generator
+    const NOTE_PRESETS = {
+      mth103: {
+        topic: "MTH 103 - Vectors, Dot & Cross Products",
+        notes: `A vector has both magnitude and direction, written as A = Axi + Ayj + Azk. The magnitude is |A| = sqrt(Ax^2 + Ay^2 + Az^2). A unit vector in the direction of A is u = A / |A|.
+The Scalar (Dot) Product is A . B = AxBx + AyBy + AzBz = |A||B|cos(theta). Two non-zero vectors are orthogonal (perpendicular) if and only if A . B = 0.
+The Vector (Cross) Product A x B produces a vector perpendicular to both A and B with magnitude |A x B| = |A||B|sin(theta), which equals the area of a parallelogram formed by A and B. Two vectors are parallel if A x B = 0.`
+      },
+      pet301: {
+        topic: "PET 301 - Rotary Drilling Rig Hoisting System",
+        notes: `The hoisting system raises and lowers the drill string and casing into the wellbore. Key components include the derrick/mast, crown block, travelling block, drilling line (wire rope), hook, and drawworks.
+The mechanical advantage (MA) of the block-and-tackle system equals n, the number of lines strung between the crown block and travelling block. Neglecting sheave friction, fast-line tension Ff = Hook Load / n. However, the total load on the derrick exceeds hook load because both the fast line and dead line pull downward on the crown block: Derrick Load = Hook Load * (n + 2) / n.`
+      },
+      pet302: {
+        topic: "PET 302 - Darcy's Law & Reservoir Permeability",
+        notes: `Permeability (k) measures the capacity of a porous reservoir rock to transmit fluids, measured in Darcies or millidarcies (mD).
+Henry Darcy (1856) established that laminar flow rate q is directly proportional to cross-sectional area A and pressure drop dP, and inversely proportional to fluid viscosity mu and length L.
+In oilfield units for radial steady-state flow into a vertical wellbore: q = [0.00708 * k * h * (Pe - Pwf)] / [mu * Bo * ln(re / rw)], where q is in STB/day, k in mD, h in ft, P in psi, mu in cP, and Bo in rb/STB.`
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'futo_pet_theme',
+      LEVEL: 'futo_pet_active_level',
+      CBT_HISTORY: 'futo_pet_cbt_history',
+      AI_SETS: 'futo_pet_ai_sets',
+      BOOKMARKS: 'futo_pet_bookmarks',
+      CGPA_DATA: 'futo_pet_cgpa_data'
+    };
+
+    let appState = {
+      activeTab: 'dashboard',
+      activeLevel: localStorage.getItem(STORAGE_KEYS.LEVEL) || '300L',
+      courseFilterLevel: 'ALL',
+      courseFilterSemester: 'ALL',
+      courseSearch: '',
+      selectedCourseCode: null,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      cbtHistory: JSON.parse(localStorage.getItem(STORAGE_KEYS.CBT_HISTORY) || '[]'),
+      aiStudySets: JSON.parse(localStorage.getItem(STORAGE_KEYS.AI_SETS) || '[]'),
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]'),
+      cgpaData: JSON.parse(localStorage.getItem(STORAGE_KEYS.CGPA_DATA) || 'null'),
+      // Active CBT exam state
+      cbtSession: null,
+      cbtTimerInterval: null,
+      // Tutor chat history
+      tutorHistory: [
+        {
+          role: 'model',
+          text: "Welcome to **Lumi-PET**! 🛢️🎓 I'm your dedicated FUTO SEET Petroleum Engineering study coach. Whether you're tackling 100L **MTH 101/103** & **PHY 101** or core **PET 301, 302, 306, 401 & 501** calculations, ask me anything—I'll break it down step-by-step just like a FUTO marking guide!"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. INITIALIZATION & THEME MANAGEMENT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      syncLevelSelectors(appState.activeLevel);
+      setupNavigation();
+      setupCourseFilters();
+      populateCbtCourseSelect();
+      initCgpaCalculator();
+      renderTutorMessages();
+      updateDashboard();
+      renderSavedAiSets();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      applyTheme(savedTheme);
+
+      document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+    }
+
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      if (mode === 'dark') {
+        html.classList.add('dark');
+        document.getElementById('theme-icon-desktop').textContent = '🌙';
+        document.getElementById('theme-label-desktop').textContent = 'Dark Mode Active';
+        document.getElementById('theme-icon-mobile').textContent = '🌙';
+      } else {
+        html.classList.remove('dark');
+        document.getElementById('theme-icon-desktop').textContent = '☀️';
+        document.getElementById('theme-label-desktop').textContent = 'Light Mode Active';
+        document.getElementById('theme-icon-mobile').textContent = '☀️';
+      }
+      localStorage.setItem(STORAGE_KEYS.THEME, mode);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-slate-800 text-white border border-slate-700'
+          : 'bg-emerald-600 text-white';
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & LEVEL SYNC
+    // =========================================================================
+    function setupNavigation() {
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          switchTab(targetTab);
+        });
+      });
+
+      document.getElementById('active-level-select').addEventListener('change', (e) => {
+        syncLevelSelectors(e.target.value);
+      });
+      document.getElementById('mobile-level-select').addEventListener('change', (e) => {
+        syncLevelSelectors(e.target.value);
+      });
+    }
+
+    function syncLevelSelectors(level) {
+      appState.activeLevel = level;
+      localStorage.setItem(STORAGE_KEYS.LEVEL, level);
+      document.getElementById('active-level-select').value = level;
+      document.getElementById('mobile-level-select').value = level;
+      updateDashboard();
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+
+      // Toggle section visibility
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      // Update Desktop Sidebar active classes
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-tab') === tabName;
+        if (isMatch) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-md shadow-emerald-600/20';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all';
+        }
+      });
+
+      // Update Mobile Bottom Nav active classes
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-tab') === tabName;
+        if (isMatch) {
+          btn.className = 'mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-emerald-600 dark:text-emerald-400 font-bold text-[10px]';
+        } else {
+          btn.className = 'mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-slate-500 dark:text-slate-400 font-medium text-[10px]';
+        }
+      });
+
+      if (tabName === 'courses' && !appState.selectedCourseCode) {
+        renderCoursesGrid();
+      }
+      if (tabName === 'cbt') {
+        populateCbtCourseSelect();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD RENDERING
+    // =========================================================================
+    function updateDashboard() {
+      document.getElementById('stat-total-courses').textContent = FUTO_COURSES.length;
+      document.getElementById('stat-cbt-count').textContent = appState.cbtHistory.length;
+      document.getElementById('stat-ai-sets').textContent = appState.aiStudySets.length;
+      document.getElementById('dash-active-level').textContent = appState.activeLevel;
+
+      if (appState.cbtHistory.length > 0) {
+        const avg = Math.round(appState.cbtHistory.reduce((acc, item) => acc + item.percentage, 0) / appState.cbtHistory.length);
+        document.getElementById('stat-cbt-avg').textContent = `Avg Score: ${avg}%`;
+      } else {
+        document.getElementById('stat-cbt-avg').textContent = 'Avg Score: --%';
+      }
+
+      // Render Priority Courses for active level
+      const levelCourses = FUTO_COURSES.filter(c => c.level === appState.activeLevel).slice(0, 4);
+      const container = document.getElementById('dash-recommended-courses');
+      container.innerHTML = levelCourses.map(course => `
+        <div onclick="openCourseByCode('${course.code}')" class="cursor-pointer group p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-500 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold">${course.code}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${course.semester} • ${course.units}U</span>
+          </div>
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 line-clamp-1">${course.title}</h4>
+          <div class="mt-3 flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>✅ ${course.cbtQuestions.length} CBT PQ</span>
+            <span>🃏 ${course.flashcards.length} Cards</span>
+            <span>✍️ Theory Guide</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Render CBT & Bookmark History
+      const historyList = document.getElementById('dash-history-list');
+      if (appState.cbtHistory.length === 0 && appState.bookmarks.length === 0) {
+        historyList.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-center text-xs text-slate-500 dark:text-slate-400">
+            No CBT drills or bookmarks yet. Take a timed CBT test or bookmark tricky past questions!
+          </div>
+        `;
+      } else {
+        const recentCbts = appState.cbtHistory.slice(0, 4).map(h => `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${h.courseTitle}</p>
+              <p class="text-[11px] text-slate-500">${h.score}/${h.total} • ${h.date}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${h.percentage >= 70 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'}">${h.percentage}%</span>
+          </div>
+        `).join('');
+        historyList.innerHTML = recentCbts;
+      }
+    }
+
+    // =========================================================================
+    // 6. COURSES & PAST QUESTIONS HUB
+    // =========================================================================
+    function setupCourseFilters() {
+      document.querySelectorAll('.level-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.courseFilterLevel = btn.getAttribute('data-level');
+          document.querySelectorAll('.level-filter-btn').forEach(b => {
+            b.className = 'level-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          });
+          btn.className = 'level-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white';
+          closeCourseDetail();
+          renderCoursesGrid();
+        });
+      });
+
+      document.getElementById('course-semester-filter').addEventListener('change', (e) => {
+        appState.courseFilterSemester = e.target.value;
+        closeCourseDetail();
+        renderCoursesGrid();
+      });
+
+      document.getElementById('course-search-input').addEventListener('input', (e) => {
+        appState.courseSearch = e.target.value.trim().toLowerCase();
+        closeCourseDetail();
+        renderCoursesGrid();
+      });
+
+      document.querySelectorAll('.course-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-subtab');
+          document.querySelectorAll('.course-subtab-btn').forEach(b => {
+            b.className = 'course-subtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          });
+          btn.className = 'course-subtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white';
+
+          document.querySelectorAll('.course-subtab-content').forEach(c => c.classList.add('hidden'));
+          document.getElementById(`subtab-${target}`).classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderCoursesGrid() {
+      const grid = document.getElementById('courses-grid');
+      const filtered = FUTO_COURSES.filter(c => {
+        const matchLevel = appState.courseFilterLevel === 'ALL' || c.level === appState.courseFilterLevel;
+        const matchSem = appState.courseFilterSemester === 'ALL' || c.semester === appState.courseFilterSemester;
+        const matchQuery = !appState.courseSearch ||
+          c.code.toLowerCase().includes(appState.courseSearch) ||
+          c.title.toLowerCase().includes(appState.courseSearch) ||
+          c.description.toLowerCase().includes(appState.courseSearch);
+        return matchLevel && matchSem && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-sm text-slate-500">No FUTO Petroleum Engineering courses match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(course => `
+        <div onclick="openCourseDetail('${course.code}')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold">${course.code}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${course.level} • ${course.semester} • ${course.units} Units</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white leading-snug">${course.title}</h3>
+            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">${course.description}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span>${course.cbtQuestions.length} CBT • ${course.flashcards.length} Flashcards</span>
+            <span>Open Study Pack →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCourseByCode(code) {
+      switchTab('courses');
+      openCourseDetail(code);
+    }
+
+    function openCourseDetail(code) {
+      const course = FUTO_COURSES.find(c => c.code === code);
+      if (!course) return;
+      appState.selectedCourseCode = code;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+
+      document.getElementById('courses-grid').classList.add('hidden');
+      const detailPanel = document.getElementById('course-detail-panel');
+      detailPanel.classList.remove('hidden');
+
+      document.getElementById('detail-course-badge').textContent = `${course.level} • ${course.semester} Semester • ${course.units} Credit Units`;
+      document.getElementById('detail-course-title').textContent = `${course.code}: ${course.title}`;
+      document.getElementById('detail-course-desc').textContent = course.description;
+
+      document.getElementById('detail-start-cbt-btn').onclick = () => {
+        switchTab('cbt');
+        document.getElementById('cbt-course-select').value = course.code;
+      };
+
+      // Reset sub-tabs to Summary
+      document.querySelectorAll('.course-subtab-btn').forEach((b, idx) => {
+        b.className = idx === 0
+          ? 'course-subtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white'
+          : 'course-subtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      document.querySelectorAll('.course-subtab-content').forEach((c, idx) => {
+        c.classList.toggle('hidden', idx !== 0);
+      });
+
+      // 1. Render Formula & Concept Sheet
+      document.getElementById('subtab-summary').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${course.formulas.map(f => `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">${f.name}</span>
+              <p class="mt-2 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto">${f.expr}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // 2. Render Flashcards
+      renderFlashcardViewer(course);
+
+      // 3. Render Objective Past Questions
+      document.getElementById('subtab-cbt-pq').innerHTML = course.cbtQuestions.map((q, idx) => {
+        const isBookmarked = appState.bookmarks.includes(q.id);
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold text-slate-900 dark:text-white"><span class="text-emerald-600 dark:text-emerald-400">Q${idx + 1}.</span> ${q.question}</p>
+              <button onclick="toggleBookmarkPQ('${q.id}', this)" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isBookmarked ? 'bg-amber-500 text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'} shrink-0">
+                ${isBookmarked ? '★ Saved' : '☆ Bookmark'}
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, oIdx) => `
+                <div class="px-3.5 py-2 rounded-xl text-xs font-medium border ${oIdx === q.answer ? 'bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'}">
+                  ${String.fromCharCode(65 + oIdx)}. ${opt} ${oIdx === q.answer ? '✓' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-slate-700 dark:text-slate-300">
+              <strong class="text-amber-700 dark:text-amber-400">Solution Note:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. Render Theory & Lecturer Marking Guide
+      document.getElementById('subtab-theory-pq').innerHTML = course.theoryQuestions.map((tq, idx) => `
+        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold">FUTO Exam Theory Question #${idx + 1}</span>
+          <p class="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">${tq.question}</p>
+          <div class="p-4 rounded-xl bg-emerald-950/10 dark:bg-emerald-950/50 border border-emerald-500/30 space-y-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">📋 Official Lecturer Marking Scheme:</span>
+            <pre class="whitespace-pre-wrap font-sans text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${tq.markingGuide}</pre>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function closeCourseDetail() {
+      appState.selectedCourseCode = null;
+      document.getElementById('course-detail-panel').classList.add('hidden');
+      document.getElementById('courses-grid').classList.remove('hidden');
+    }
+
+    function renderFlashcardViewer(course) {
+      const container = document.getElementById('subtab-flashcards');
+      const cards = course.flashcards;
+      const card = cards[appState.flashcardIndex] || cards[0];
+
+      container.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Card ${appState.flashcardIndex + 1} of ${cards.length}</span>
+            <span>Click card to flip</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer min-h-[210px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br ${appState.flashcardFlipped ? 'from-emerald-800 to-slate-900 text-white' : 'from-slate-100 to-white dark:from-slate-800 dark:to-slate-900 text-slate-900 dark:text-white'} border-2 ${appState.flashcardFlipped ? 'border-emerald-500' : 'border-slate-200 dark:border-slate-700'} shadow-lg flex flex-col items-center justify-center text-center transition-all">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest mb-3 ${appState.flashcardFlipped ? 'text-amber-300' : 'text-emerald-600 dark:text-emerald-400'}">
+              ${appState.flashcardFlipped ? 'ANSWER / EXPLANATION' : 'QUESTION / PROMPT'}
+            </span>
+            <p class="text-base sm:text-lg font-bold leading-relaxed">${appState.flashcardFlipped ? card.a : card.q}</p>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="stepFlashcard(-1)" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">← Previous</button>
+            <button onclick="flipFlashcard()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Flip Card</button>
+            <button onclick="stepFlashcard(1)" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">Next →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipFlashcard() {
+      const course = FUTO_COURSES.find(c => c.code === appState.selectedCourseCode);
+      if (!course) return;
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcardViewer(course);
+    }
+
+    function stepFlashcard(dir) {
+      const course = FUTO_COURSES.find(c => c.code === appState.selectedCourseCode);
+      if (!course) return;
+      const len = course.flashcards.length;
+      appState.flashcardIndex = (appState.flashcardIndex + dir + len) % len;
+      appState.flashcardFlipped = false;
+      renderFlashcardViewer(course);
+    }
+
+    function toggleBookmarkPQ(qId, btn) {
+      const idx = appState.bookmarks.indexOf(qId);
+      if (idx > -1) {
+        appState.bookmarks.splice(idx, 1);
+        btn.textContent = '☆ Bookmark';
+        btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0';
+        showToast('Removed from bookmarked past questions', 'info');
+      } else {
+        appState.bookmarks.push(qId);
+        btn.textContent = '★ Saved';
+        btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 shrink-0';
+        showToast('Past question bookmarked offline!');
+      }
+      localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(appState.bookmarks));
+    }
+
+    // =========================================================================
+    // 7. TIMED CBT EXAM SIMULATOR
+    // =========================================================================
+    function populateCbtCourseSelect() {
+      const select = document.getElementById('cbt-course-select');
+      const standardOptions = FUTO_COURSES.map(c =>
+        `<option value="${c.code}">${c.code} - ${c.title} (${c.level})</option>`
+      ).join('');
+
+      const aiOptions = appState.aiStudySets.map((s, idx) =>
+        `<option value="AI_${idx}">✨ [AI Set] ${s.topic}</option>`
+      ).join('');
+
+      const mixOption = `<option value="MIX_100L">🔥 100L SEET General CBT Mix (MTH 101, MTH 103, PHY 101, CHM 101)</option>
+                         <option value="MIX_PET">🛢️ Core Petroleum Engineering Mix (PET 202, 301, 302, 306, 401, 501)</option>`;
+
+      select.innerHTML = mixOption + standardOptions + aiOptions;
+    }
+
+    function startCbtSession() {
+      const selectedVal = document.getElementById('cbt-course-select').value;
+      const requestedCount = parseInt(document.getElementById('cbt-qcount-select').value, 10);
+      const minutes = parseInt(document.getElementById('cbt-timer-select').value, 10);
+
+      let pool = [];
+      let courseCode = selectedVal;
+      let courseTitle = '';
+
+      if (selectedVal === 'MIX_100L') {
+        courseCode = '100L SEET';
+        courseTitle = '100L Harmattan CBT Mock Exam';
+        FUTO_COURSES.filter(c => c.level === '100L').forEach(c => pool.push(...c.cbtQuestions));
+      } else if (selectedVal === 'MIX_PET') {
+        courseCode = 'PET CORE';
+        courseTitle = 'Petroleum Engineering Core CBT Mock';
+        FUTO_COURSES.filter(c => c.code.startsWith('PET')).forEach(c => pool.push(...c.cbtQuestions));
+      } else if (selectedVal.startsWith('AI_')) {
+        const aiIdx = parseInt(selectedVal.split('_')[1], 10);
+        const aiSet = appState.aiStudySets[aiIdx];
+        courseCode = 'AI STUDY SET';
+        courseTitle = aiSet.topic;
+        pool = [...aiSet.mcqs];
+      } else {
+        const course = FUTO_COURSES.find(c => c.code === selectedVal);
+        courseCode = course.code;
+        courseTitle = course.title;
+        pool = [...course.cbtQuestions];
+        // Supplement from same level if pool is smaller than requestedCount
+        if (pool.length < requestedCount) {
+          FUTO_COURSES.filter(c => c.level === course.level && c.code !== course.code)
+            .forEach(c => pool.push(...c.cbtQuestions));
+        }
+      }
+
+      // Shuffle and slice
+      pool = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(requestedCount, pool.length));
+
+      appState.cbtSession = {
+        courseCode,
+        courseTitle,
+        questions: pool,
+        answers: new Array(pool.length).fill(null),
+        flagged: new Array(pool.length).fill(false),
+        currentIndex: 0,
+        totalSeconds: minutes * 60,
+        remainingSeconds: minutes * 60
+      };
+
+      document.getElementById('cbt-setup-view').classList.add('hidden');
+      document.getElementById('cbt-results-view').classList.add('hidden');
+      document.getElementById('cbt-active-view').classList.remove('hidden');
+
+      document.getElementById('cbt-active-course-code').textContent = courseCode;
+      document.getElementById('cbt-active-course-title').textContent = courseTitle;
+
+      renderCbtQuestion();
+      startCbtTimer();
+    }
+
+    function startCbtTimer() {
+      if (appState.cbtTimerInterval) clearInterval(appState.cbtTimerInterval);
+      updateTimerDisplay();
+      appState.cbtTimerInterval = setInterval(() => {
+        if (!appState.cbtSession) return;
+        appState.cbtSession.remainingSeconds--;
+        updateTimerDisplay();
+        if (appState.cbtSession.remainingSeconds <= 0) {
+          clearInterval(appState.cbtTimerInterval);
+          showToast('Time is up! Submitting CBT automatically.', 'info');
+          submitCbtExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const secs = Math.max(0, appState.cbtSession.remainingSeconds);
+      const mins = Math.floor(secs / 60);
+      const remSecs = secs % 60;
+      const display = document.getElementById('cbt-timer-display');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+      if (secs <= 30) {
+        display.classList.add('text-rose-500', 'animate-pulse');
+      } else {
+        display.classList.remove('text-rose-500', 'animate-pulse');
+      }
+    }
+
+    function renderCbtQuestion() {
+      const s = appState.cbtSession;
+      const q = s.questions[s.currentIndex];
+
+      document.getElementById('cbt-q-number').textContent = `Question ${s.currentIndex + 1} of ${s.questions.length}`;
+      document.getElementById('cbt-q-text').textContent = q.question;
+
+      const flagBtn = document.getElementById('cbt-flag-btn');
+      flagBtn.textContent = s.flagged[s.currentIndex] ? '🚩 Flagged' : '🚩 Flag for Review';
+      flagBtn.className = s.flagged[s.currentIndex]
+        ? 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold transition-colors'
+        : 'px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors';
+
+      // Options
+      const optionsHtml = q.options.map((opt, idx) => {
+        const selected = s.answers[s.currentIndex] === idx;
+        return `
+          <button onclick="selectCbtOption(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3 ${selected ? 'border-emerald-500 bg-emerald-500/10 text-slate-900 dark:text-white font-bold' : 'border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-300'}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold ${selected ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span class="text-sm">${opt}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('cbt-options-list').innerHTML = optionsHtml;
+
+      // Palette
+      document.getElementById('cbt-question-palette').innerHTML = s.questions.map((_, idx) => {
+        const isCurrent = idx === s.currentIndex;
+        const isAnswered = s.answers[idx] !== null;
+        const isFlagged = s.flagged[idx];
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (isFlagged) cls = 'bg-amber-500 text-slate-950 font-extrabold';
+        else if (isAnswered) cls = 'bg-emerald-600 text-white font-bold';
+        if (isCurrent) cls += ' ring-2 ring-offset-2 ring-emerald-500 dark:ring-offset-slate-900';
+
+        return `<button onclick="jumpToCbtQuestion(${idx})" class="w-8 h-8 rounded-lg text-xs transition-all ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      document.getElementById('cbt-prev-btn').disabled = s.currentIndex === 0;
+      document.getElementById('cbt-next-btn').textContent = s.currentIndex === s.questions.length - 1 ? 'Finish & Review →' : 'Next Question →';
+    }
+
+    function selectCbtOption(optIdx) {
+      appState.cbtSession.answers[appState.cbtSession.currentIndex] = optIdx;
+      renderCbtQuestion();
+    }
+
+    function toggleFlagCurrentCbt() {
+      const idx = appState.cbtSession.currentIndex;
+      appState.cbtSession.flagged[idx] = !appState.cbtSession.flagged[idx];
+      renderCbtQuestion();
+    }
+
+    function navigateCbtQuestion(step) {
+      const s = appState.cbtSession;
+      const next = s.currentIndex + step;
+      if (next >= s.questions.length) {
+        submitCbtExam();
+        return;
+      }
+      if (next >= 0) {
+        s.currentIndex = next;
+        renderCbtQuestion();
+      }
+    }
+
+    function jumpToCbtQuestion(idx) {
+      appState.cbtSession.currentIndex = idx;
+      renderCbtQuestion();
+    }
+
+    function submitCbtExam() {
+      if (appState.cbtTimerInterval) clearInterval(appState.cbtTimerInterval);
+      const s = appState.cbtSession;
+      let correct = 0;
+      s.questions.forEach((q, idx) => {
+        if (s.answers[idx] === q.answer) correct++;
+      });
+
+      const percentage = Math.round((correct / s.questions.length) * 100);
+      const grade = percentage >= 70 ? 'A (First Class Pace)' : percentage >= 60 ? 'B' : percentage >= 50 ? 'C' : percentage >= 45 ? 'D' : 'F';
+
+      // Save to history
+      appState.cbtHistory.unshift({
+        courseCode: s.courseCode,
+        courseTitle: s.courseTitle,
+        score: correct,
+        total: s.questions.length,
+        percentage,
+        date: new Date().toLocaleDateString()
+      });
+      localStorage.setItem(STORAGE_KEYS.CBT_HISTORY, JSON.stringify(appState.cbtHistory.slice(0, 20)));
+      updateDashboard();
+
+      document.getElementById('cbt-active-view').classList.add('hidden');
+      document.getElementById('cbt-results-view').classList.remove('hidden');
+
+      document.getElementById('cbt-score-badge').textContent = `${percentage}%`;
+      document.getElementById('cbt-result-headline').textContent = `FUTO CBT Grade: ${grade}`;
+      document.getElementById('cbt-result-subtext').textContent = `You answered ${correct} out of ${s.questions.length} questions accurately in ${s.courseTitle}.`;
+
+      document.getElementById('cbt-review-list').innerHTML = s.questions.map((q, idx) => {
+        const userAns = s.answers[idx];
+        const isRight = userAns === q.answer;
+        return `
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isRight ? 'border-emerald-500/40' : 'border-rose-500/40'} space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold ${isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
+                ${isRight ? '✅ Correct' : '❌ Incorrect'} • Question ${idx + 1}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${q.question}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              Your Answer: <strong>${userAns !== null ? q.options[userAns] : 'Unanswered'}</strong> |
+              Correct Answer: <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.answer]}</strong>
+            </p>
+            <p class="text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetCbtToSetup() {
+      document.getElementById('cbt-results-view').classList.add('hidden');
+      document.getElementById('cbt-active-view').classList.add('hidden');
+      document.getElementById('cbt-setup-view').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. GEMINI API INTEGRATION (NOTE-TO-STUDY-SET & LUMI-PET AI TUTOR)
+    // =========================================================================
+    const GEMINI_API_KEY = "";
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    async function callGeminiWithRetry(payload, maxRetries = 3) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function loadNotePreset(key) {
+      const preset = NOTE_PRESETS[key];
+      if (!preset) return;
+      document.getElementById('gen-topic-input').value = preset.topic;
+      document.getElementById('gen-notes-textarea').value = preset.notes;
+      showToast(`Loaded ${preset.topic} sample notes`);
+    }
+
+    async function generateStudySetAI() {
+      const topic = document.getElementById('gen-topic-input').value.trim() || 'FUTO Petroleum Engineering Note';
+      const notes = document.getElementById('gen-notes-textarea').value.trim();
+
+      if (notes.length < 25) {
+        showToast('Please paste at least a short paragraph of lecture notes first.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('gen-submit-btn');
+      const outputContainer = document.getElementById('gen-output-container');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse">⏳ Synthesizing FUTO Study Set with Gemini AI...</span>`;
+
+      outputContainer.innerHTML = `
+        <div class="text-center space-y-3 py-10">
+          <div class="w-12 h-12 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin mx-auto"></div>
+          <p class="text-sm font-bold text-slate-900 dark:text-white">Analyzing lecture notes for ${topic}...</p>
+          <p class="text-xs text-slate-500">Generating flashcards, CBT multiple-choice questions & exam takeaways</p>
+        </div>
+      `;
+
+      const prompt = `You are an expert FUTO (Federal University of Technology, Owerri) Petroleum Engineering (SEET) exam coach.
+Analyze the following lecture notes for "${topic}" and generate a structured study set containing:
+1. 3 concise key exam takeaways/formulas.
+2. 4 flashcards (question and concise answer).
+3. 4 multiple-choice CBT questions (with 4 options each, the 0-based index of the correct answer, and a clear explanation).
+
+Lecture Notes:
+${notes}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              takeaways: { type: "ARRAY", items: { type: "STRING" } },
+              flashcards: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    q: { type: "STRING" },
+                    a: { type: "STRING" }
+                  },
+                  required: ["q", "a"]
+                }
+              },
+              mcqs: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    question: { type: "STRING" },
+                    options: { type: "ARRAY", items: { type: "STRING" } },
+                    answer: { type: "INTEGER" },
+                    explanation: { type: "STRING" }
+                  },
+                  required: ["question", "options", "answer", "explanation"]
+                }
+              }
+            },
+            required: ["takeaways", "flashcards", "mcqs"]
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiWithRetry(payload);
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(rawText);
+
+        const newSet = {
+          id: Date.now(),
+          topic,
+          createdAt: new Date().toLocaleDateString(),
+          takeaways: parsed.takeaways || [],
+          flashcards: parsed.flashcards || [],
+          mcqs: parsed.mcqs || []
+        };
+
+        appState.aiStudySets.unshift(newSet);
+        localStorage.setItem(STORAGE_KEYS.AI_SETS, JSON.stringify(appState.aiStudySets));
+        updateDashboard();
+        renderSavedAiSets();
+        renderGeneratedStudySet(newSet);
+        showToast('AI Study Set generated & saved offline!');
+      } catch (error) {
+        // Fallback offline parser if API key isn't injected in standalone preview
+        const fallbackSet = buildOfflineFallbackStudySet(topic, notes);
+        appState.aiStudySets.unshift(fallbackSet);
+        localStorage.setItem(STORAGE_KEYS.AI_SETS, JSON.stringify(appState.aiStudySets));
+        updateDashboard();
+        renderSavedAiSets();
+        renderGeneratedStudySet(fallbackSet);
+        showToast('Generated study set using local study engine!', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>⚡ Generate Flashcards, CBT & Summary</span>`;
+      }
+    }
+
+    function buildOfflineFallbackStudySet(topic, notes) {
+      const sentences = notes.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 15);
+      const takeaways = sentences.slice(0, 3);
+      return {
+        id: Date.now(),
+        topic,
+        createdAt: new Date().toLocaleDateString(),
+        takeaways: takeaways.length ? takeaways : [notes.slice(0, 120)],
+        flashcards: [
+          { q: `Summarize the primary engineering principle in ${topic}.`, a: takeaways[0] || notes.slice(0, 140) },
+          { q: `What key relationship or formula is highlighted in ${topic}?`, a: takeaways[1] || "Review the governing equation in your uploaded handout." }
+        ],
+        mcqs: [
+          {
+            question: `According to your ${topic} lecture notes, which statement is accurate?`,
+            options: [
+              takeaways[0] || "The governing law applies under standard reservoir/engineering conditions.",
+              "Hydrostatic pressure is independent of fluid density.",
+              "Permeability is measured in Pascals.",
+              "None of the above."
+            ],
+            answer: 0,
+            explanation: "Directly derived from the primary concept in your uploaded lecture note."
+          }
+        ]
+      };
+    }
+
+    function renderGeneratedStudySet(set) {
+      const outputContainer = document.getElementById('gen-output-container');
+      const setIdx = appState.aiStudySets.findIndex(s => s.id === set.id);
+
+      outputContainer.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Generated Study Pack</span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${set.topic}</h3>
+            </div>
+            <button onclick="launchCbtFromAiSet(${setIdx})" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
+              ⏱️ Practice CBT (${set.mcqs.length} Qs)
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">📌 Key Exam Takeaways</h4>
+            <ul class="space-y-1.5">
+              ${set.takeaways.map(t => `<li class="text-xs p-2.5 rounded-xl bg-emerald-500/10 text-slate-800 dark:text-slate-200 border border-emerald-500/20">• ${t}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">🃏 Flashcards (${set.flashcards.length})</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${set.flashcards.map(fc => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+                  <p class="text-xs font-bold text-slate-900 dark:text-white">Q: ${fc.q}</p>
+                  <p class="text-xs text-emerald-600 dark:text-emerald-400">A: ${fc.a}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSavedAiSets() {
+      const list = document.getElementById('saved-ai-sets-list');
+      document.getElementById('saved-sets-badge').textContent = `${appState.aiStudySets.length} sets`;
+
+      if (appState.aiStudySets.length === 0) {
+        list.innerHTML = `<p class="col-span-full text-xs text-slate-500">No custom study sets saved yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.aiStudySets.map((set, idx) => `
+        <div onclick="renderGeneratedStudySet(appState.aiStudySets[${idx}])" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:border-emerald-500 border border-slate-200 dark:border-slate-700 transition-all">
+          <p class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">${set.topic}</p>
+          <p class="text-[11px] text-slate-500 mt-1">${set.flashcards.length} Cards • ${set.mcqs.length} MCQs • ${set.createdAt}</p>
+        </div>
+      `).join('');
+    }
+
+    function launchCbtFromAiSet(idx) {
+      switchTab('cbt');
+      populateCbtCourseSelect();
+      document.getElementById('cbt-course-select').value = `AI_${idx}`;
+      startCbtSession();
+    }
+
+    // =========================================================================
+    // 9. LUMI-PET AI TUTOR
+    // =========================================================================
+    function renderTutorMessages() {
+      const container = document.getElementById('tutor-chat-messages');
+      container.innerHTML = appState.tutorHistory.map(msg => {
+        const isUser = msg.role === 'user';
+        const formatted = msg.text
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br/>');
+
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${isUser ? 'bg-emerald-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm'}">
+              ${formatted}
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendQuickTutorPrompt(text) {
+      document.getElementById('tutor-user-input').value = text;
+      handleTutorSubmit(new Event('submit'));
+    }
+
+    async function handleTutorSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('tutor-user-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      input.value = '';
+      appState.tutorHistory.push({ role: 'user', text: query });
+      renderTutorMessages();
+
+      const sendBtn = document.getElementById('tutor-send-btn');
+      sendBtn.disabled = true;
+      sendBtn.textContent = '...';
+
+      // Add typing bubble
+      const container = document.getElementById('tutor-chat-messages');
+      const typingDiv = document.createElement('div');
+      typingDiv.id = 'tutor-typing-indicator';
+      typingDiv.className = 'flex justify-start';
+      typingDiv.innerHTML = `<div class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-500 animate-pulse">Lumi-PET is solving & formatting step-by-step...</div>`;
+      container.appendChild(typingDiv);
+      container.scrollTop = container.scrollHeight;
+
+      const systemInstruction = `You are Lumi-PET, an elite AI Petroleum Engineering & SEET study tutor built specifically for students of the Federal University of Technology, Owerri (FUTO), Nigeria.
+- Tailor explanations to FUTO Harmattan and Rain semester curricula (100L MTH 101/103, PHY 101, CHM 101, ENG 101/103 up to 500L PET courses).
+- Use standard oilfield units (psi, ppg, mD, STB/day, bbl, ft) alongside SI units where appropriate.
+- When solving calculations, break answers into clear numbered steps with formulas first, substitutions second, and boxed/bold final units—mirroring how FUTO SEET lecturers award marks.`;
+
+      const payload = {
+        contents: appState.tutorHistory.slice(-8).map(m => ({
+          role: m.role === 'user' ? 'user' : 'model',
+          parts: [{ text: m.text }]
+        })),
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      try {
+        const result = await callGeminiWithRetry(payload);
+        const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Let's break down this engineering problem step-by-step.";
+        document.getElementById('tutor-typing-indicator')?.remove();
+        appState.tutorHistory.push({ role: 'model', text: reply });
+        renderTutorMessages();
+      } catch (err) {
+        document.getElementById('tutor-typing-indicator')?.remove();
+        const fallbackReply = generateLocalTutorFallback(query);
+        appState.tutorHistory.push({ role: 'model', text: fallbackReply });
+        renderTutorMessages();
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+      }
+    }
+
+    function generateLocalTutorFallback(query) {
+      const q = query.toLowerCase();
+      if (q.includes('vector') || q.includes('mth 103')) {
+        return "**Step-by-Step FUTO MTH 103 Vector Guide:**\n1. **Magnitude:** For **A** = a₁**i** + a₂**j** + a₃**k**, |**A**| = √(a₁² + a₂² + a₃²).\n2. **Unit Vector:** **û** = **A** / |**A**|.\n3. **Dot Product:** **A · B** = a₁b₁ + a₂b₂ + a₃b₃. If **A · B** = 0, vectors are perpendicular.\n4. **Cross Product:** Use the 3×3 determinant of **i, j, k** to obtain a vector perpendicular to both **A** and **B**.";
+      }
+      if (q.includes('darcy') || q.includes('302')) {
+        return "**PET 302 Radial Darcy's Law (Oilfield Units):**\n**Formula:** q = [0.00708 × k × h × (P_e - P_wf)] / [μ_o × B_o × ln(r_e / r_w)]\n• **q** = Oil flow rate (STB/day)\n• **k** = Effective permeability (mD)\n• **h** = Net pay thickness (ft)\n• **P_e - P_wf** = Pressure drawdown (psi)\n• **μ_o** = Oil viscosity (cP), **B_o** = Oil FVF (rb/STB).";
+      }
+      return "**FUTO SEET Exam Strategy:**\n1. Always state the **governing equation** first (worth 2–3 marks in FUTO exams).\n2. Convert field units consistently (e.g., depth in ft, mud weight in ppg, pressure in psi).\n3. Clearly underline your final numerical answer with its exact engineering unit.";
+    }
+
+    function clearTutorChat() {
+      appState.tutorHistory = [appState.tutorHistory[0]];
+      renderTutorMessages();
+      showToast('Chat cleared', 'info');
+    }
+
+    // =========================================================================
+    // 10. FUTO 5.0 CGPA & CLASS OF DEGREE CALCULATOR
+    // =========================================================================
+    let cgpaRows = [];
+
+    function initCgpaCalculator() {
+      if (appState.cgpaData && appState.cgpaData.rows) {
+        document.getElementById('prev-tcu-input').value = appState.cgpaData.prevTcu ?? 44;
+        document.getElementById('prev-tgp-input').value = appState.cgpaData.prevTgp ?? 200;
+        cgpaRows = appState.cgpaData.rows;
+      } else {
+        loadSampleCgpaPreset('300L', false);
+      }
+      renderCgpaRows();
+      recalculateCgpa();
+    }
+
+    function loadSampleCgpaPreset(level, notify = true) {
+      if (level === '100L') {
+        document.getElementById('prev-tcu-input').value = 0;
+        document.getElementById('prev-tgp-input').value = 0;
+        cgpaRows = [
+          { code: 'MTH 101', units: 4, grade: 5 },
+          { code: 'MTH 103', units: 3, grade: 5 },
+          { code: 'PHY 101', units: 3, grade: 4 },
+          { code: 'CHM 101', units: 3, grade: 5 },
+          { code: 'ENG 101', units: 1, grade: 5 },
+          { code: 'ENG 103', units: 1, grade: 4 },
+          { code: 'GET 101', units: 1, grade: 5 },
+          { code: 'GST 111', units: 2, grade: 4 }
+        ];
+      } else {
+        document.getElementById('prev-tcu-input').value = 44;
+        document.getElementById('prev-tgp-input').value = 200;
+        cgpaRows = [
+          { code: 'PET 301', units: 3, grade: 5 },
+          { code: 'PET 302', units: 3, grade: 5 },
+          { code: 'PET 304', units: 2, grade: 4 },
+          { code: 'PET 306', units: 3, grade: 5 },
+          { code: 'PET 308', units: 2, grade: 4 },
+          { code: 'MTH 301', units: 3, grade: 4 }
+        ];
+      }
+      renderCgpaRows();
+      recalculateCgpa();
+      if (notify) showToast(`Loaded ${level} FUTO course preset`);
+    }
+
+    function renderCgpaRows() {
+      const container = document.getElementById('cgpa-rows-container');
+      container.innerHTML = cgpaRows.map((row, idx) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="${row.code}" onchange="updateCgpaRow(${idx}, 'code', this.value)" placeholder="Course" class="col-span-5 sm:col-span-6 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white uppercase" />
+          <input type="number" min="1" max="6" value="${row.units}" oninput="updateCgpaRow(${idx}, 'units', parseInt(this.value) || 0)" class="col-span-3 sm:col-span-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 dark:text-white" />
+          <select onchange="updateCgpaRow(${idx}, 'grade', parseInt(this.value))" class="col-span-3 sm:col-span-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 dark:text-white">
+            <option value="5" ${row.grade === 5 ? 'selected' : ''}>A (5.0)</option>
+            <option value="4" ${row.grade === 4 ? 'selected' : ''}>B (4.0)</option>
+            <option value="3" ${row.grade === 3 ? 'selected' : ''}>C (3.0)</option>
+            <option value="2" ${row.grade === 2 ? 'selected' : ''}>D (2.0)</option>
+            <option value="1" ${row.grade === 1 ? 'selected' : ''}>E (1.0)</option>
+            <option value="0" ${row.grade === 0 ? 'selected' : ''}>F (0.0)</option>
+          </select>
+          <button onclick="removeCgpaRow(${idx})" aria-label="Remove row" class="col-span-1 text-right text-rose-500 hover:text-rose-400 font-bold text-sm px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addCgpaRow() {
+      cgpaRows.push({ code: 'PET 310', units: 2, grade: 5 });
+      renderCgpaRows();
+      recalculateCgpa();
+    }
+
+    function removeCgpaRow(idx) {
+      cgpaRows.splice(idx, 1);
+      renderCgpaRows();
+      recalculateCgpa();
+    }
+
+    function updateCgpaRow(idx, field, val) {
+      cgpaRows[idx][field] = val;
+      recalculateCgpa();
+    }
+
+    function recalculateCgpa() {
+      const prevTcu = Math.max(0, parseFloat(document.getElementById('prev-tcu-input').value) || 0);
+      const prevTgp = Math.max(0, parseFloat(document.getElementById('prev-tgp-input').value) || 0);
+
+      let semUnits = 0;
+      let semPoints = 0;
+      cgpaRows.forEach(r => {
+        const u = Math.max(0, r.units || 0);
+        semUnits += u;
+        semPoints += u * r.grade;
+      });
+
+      const semGpa = semUnits > 0 ? (semPoints / semUnits) : 0;
+      const cumUnits = prevTcu + semUnits;
+      const cumPoints = prevTgp + semPoints;
+      const cgpa = cumUnits > 0 ? (cumPoints / cumUnits) : 0;
+
+      document.getElementById('sem-gpa-display').textContent = semGpa.toFixed(2);
+      document.getElementById('sem-units-display').textContent = semUnits;
+      document.getElementById('cum-units-display').textContent = cumUnits;
+      document.getElementById('cum-points-display').textContent = cumPoints;
+      document.getElementById('cgpa-display-value').textContent = cgpa.toFixed(2);
+
+      // Update dashboard stat card
+      document.getElementById('stat-cgpa').textContent = cgpa.toFixed(2);
+
+      let degreeClass = 'Pass (1.00 – 1.49)';
+      if (cgpa >= 4.50) degreeClass = 'First Class Honours (4.50 – 5.00)';
+      else if (cgpa >= 3.50) degreeClass = 'Second Class Upper - 2:1 (3.50 – 4.49)';
+      else if (cgpa >= 2.40) degreeClass = 'Second Class Lower - 2:2 (2.40 – 3.49)';
+      else if (cgpa >= 1.50) degreeClass = 'Third Class Honours (1.50 – 2.39)';
+
+      document.getElementById('cgpa-class-badge').textContent = degreeClass;
+      document.getElementById('stat-cgpa-class').textContent = degreeClass.split(' (')[0];
+
+      updateTargetPredictor(cumUnits, cumPoints);
+    }
+
+    function updateTargetPredictor(cumUnitsArg, cumPointsArg) {
+      const cumUnits = cumUnitsArg !== undefined ? cumUnitsArg : parseFloat(document.getElementById('cum-units-display').textContent) || 0;
+      const cumPoints = cumPointsArg !== undefined ? cumPointsArg : parseFloat(document.getElementById('cum-points-display').textContent) || 0;
+      const targetCgpa = parseFloat(document.getElementById('target-cgpa-select').value);
+      const remUnits = Math.max(1, parseFloat(document.getElementById('remaining-units-input').value) || 90);
+
+      const requiredTotalPoints = targetCgpa * (cumUnits + remUnits);
+      const neededPoints = requiredTotalPoints - cumPoints;
+      const requiredAvgGpa = neededPoints / remUnits;
+
+      const box = document.getElementById('target-predictor-result');
+      if (requiredAvgGpa > 5.0) {
+        box.innerHTML = `⚠️ Reaching <strong>${targetCgpa.toFixed(2)}</strong> requires a <strong>${requiredAvgGpa.toFixed(2)}</strong> GPA over ${remUnits} units (above 5.00 max). Increase remaining credit units or adjust target.`;
+      } else if (requiredAvgGpa <= 0) {
+        box.innerHTML = `🎉 You have already secured enough grade points for a <strong>${targetCgpa.toFixed(2)}</strong> standing!`;
+      } else {
+        box.innerHTML = `To graduate with <strong>${targetCgpa.toFixed(2)}</strong>, you need an average GPA of <strong class="text-emerald-600 dark:text-emerald-400 text-sm">${requiredAvgGpa.toFixed(2)} / 5.00</strong> across your remaining <strong>${remUnits}</strong> credit units.`;
+      }
+    }
+
+    function saveCgpaToStorage() {
+      const payload = {
+        prevTcu: parseFloat(document.getElementById('prev-tcu-input').value) || 0,
+        prevTgp: parseFloat(document.getElementById('prev-tgp-input').value) || 0,
+        rows: cgpaRows
+      };
+      localStorage.setItem(STORAGE_KEYS.CGPA_DATA, JSON.stringify(payload));
+      showToast('FUTO CGPA record saved locally!');
+    }
+  </script>
+</body>
+</html>
+```
