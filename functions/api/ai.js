@@ -1,4 +1,4 @@
-```javascript
+
 export async function onRequestPost(context) {
   const corsHeaders = {
     "Content-Type": "application/json",
@@ -142,4 +142,3 @@ export async function onRequestPost(context) {
     });
   }
 }
-```
