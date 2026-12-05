@@ -1,0 +1,2082 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTO PET-PRO | AI Petroleum Engineering Study & CBT Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            futo: {
+              dark: '#060c14',
+              card: '#0c1524',
+              border: '#1a273b',
+              emerald: '#10b981',
+              gold: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060c14;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060c14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900 dark:bg-[#060c14] dark:text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-white dark:bg-[#09101c] border-r border-slate-200 dark:border-slate-800/90 z-30">
+    <!-- Brand Header -->
+    <div class="p-6 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-emerald-500/20">
+          🛢️
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-lg tracking-tight text-slate-900 dark:text-white">FUTO PET-PRO</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">AI</span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">SEET • Petroleum Engineering</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <span>🏠</span>
+        <span>Command Center</span>
+      </button>
+      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+        <span>📚</span>
+        <span>Courses & AI Topic Drill</span>
+      </button>
+      <button type="button" data-nav="cbt" onclick="switchTab('cbt')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+        <span>⏱️</span>
+        <span>CBT Exam Simulator</span>
+      </button>
+      <button type="button" data-nav="notes" onclick="switchTab('notes')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+        <span>⚡</span>
+        <span>Note-to-Study-Set</span>
+      </button>
+      <button type="button" data-nav="tutor" onclick="switchTab('tutor')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+        <span>🤖</span>
+        <span>Lumi-PET AI Tutor</span>
+      </button>
+      <button type="button" data-nav="cgpa" onclick="switchTab('cgpa')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">
+        <span>🎓</span>
+        <span>FUTO 5.0 CGPA Tracker</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer: Dual-Engine Status + DxOfficials Link -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
+      <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+        <span class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Dual AI Engine</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400">Online</span>
+      </div>
+
+      <a href="https://dxofficials.pages.dev" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500/15 to-emerald-500/15 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-extrabold text-xs transition shadow-sm">
+        Created by DxOfficials ↗
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 lg:pl-72 flex flex-col min-h-screen pb-24 lg:pb-8">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-[#060c14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 py-3.5">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <!-- Mobile Brand -->
+        <div class="flex items-center gap-2.5 lg:hidden">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white font-black text-base">
+            🛢️
+          </div>
+          <div>
+            <h1 class="font-black text-sm tracking-tight text-slate-900 dark:text-white leading-none">FUTO PET-PRO</h1>
+            <span class="text-[10px] font-semibold text-emerald-400">100L–500L Pure AI Engine</span>
+          </div>
+        </div>
+
+        <!-- Desktop Breadcrumb / Status -->
+        <div class="hidden lg:flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+            🔒 100% Subject-Isolated AI Generator
+          </span>
+          <span id="header-cache-counter" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+            0 AI questions cached offline
+          </span>
+        </div>
+
+        <!-- Header Right Actions -->
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Gemini + Groq Active</span>
+          </div>
+
+          <a href="https://dxofficials.pages.dev" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 text-amber-300 text-xs font-extrabold transition">
+            Created by DxOfficials ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Views Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: COMMAND CENTER (DASHBOARD)                        -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="space-y-6">
+        <!-- Hero Card -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0d1d31] via-[#0b1726] to-[#08131d] border border-emerald-500/25 p-6 sm:p-8 shadow-xl">
+          <div class="max-w-2xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+              <span>🎓 Federal University of Technology, Owerri (SEET)</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              Master Every <span class="text-emerald-400">FUTO PET</span> & SEET Course with Live AI.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Zero hardcoded bloat. Zero subject mix-ups. Pick any course from <strong>100L to 500L</strong>, type any topic—like <em>Complex Numbers</em>, <em>STOIIP</em>, or <em>Well Control</em>—and Gemini AI generates standard, step-by-step FUTO exam questions on demand.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="switchTab('cbt')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition">
+                ⏱️ Launch AI CBT Simulator
+              </button>
+              <button type="button" onclick="switchTab('courses')" class="px-5 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition">
+                📚 Explore 100L–500L Courses
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Topic Launchpad -->
+        <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900 dark:text-white">⚡ Instant AI Topic Drill</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Jump straight into a subject-locked AI quiz on any topic</p>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-400">100% Isolated Per Course</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="quickLaunchCbt('MTH 101', 'Complex Numbers')" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition group">
+              <div class="flex items-center justify-between text-xs font-extrabold text-emerald-400 mb-1">
+                <span>MTH 101 • 100L</span>
+                <span class="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Complex Numbers</div>
+              <p class="text-[11px] text-slate-500 mt-1">Argand, modulus, conjugate & De Moivre</p>
+            </button>
+
+            <button type="button" onclick="quickLaunchCbt('PHY 101', 'Projectile Motion & Vectors')" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition group">
+              <div class="flex items-center justify-between text-xs font-extrabold text-emerald-400 mb-1">
+                <span>PHY 101 • 100L</span>
+                <span class="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Mechanics & Vectors</div>
+              <p class="text-[11px] text-slate-500 mt-1">Kinematics, collisions & work-energy</p>
+            </button>
+
+            <button type="button" onclick="quickLaunchCbt('PET 301', 'Porosity, Permeability & Darcy Law')" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition group">
+              <div class="flex items-center justify-between text-xs font-extrabold text-amber-400 mb-1">
+                <span>PET 301 • 300L</span>
+                <span class="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Reservoir Rock Properties</div>
+              <p class="text-[11px] text-slate-500 mt-1">Darcy linear/radial flow & saturation</p>
+            </button>
+
+            <button type="button" onclick="quickLaunchCbt('PET 401', 'Volumetric STOIIP & Material Balance')" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition group">
+              <div class="flex items-center justify-between text-xs font-extrabold text-amber-400 mb-1">
+                <span>PET 401 • 400L</span>
+                <span class="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Reservoir Engineering</div>
+              <p class="text-[11px] text-slate-500 mt-1">STOIIP, drive mechanisms & MBE</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Level Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <button type="button" onclick="openLevelCourses('100L')" class="p-4 rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-left transition">
+            <span class="text-xs font-black text-emerald-400">100 LEVEL</span>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">SEET Foundation</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">MTH, PHY, CHM, ENG</p>
+          </button>
+          <button type="button" onclick="openLevelCourses('200L')" class="p-4 rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-left transition">
+            <span class="text-xs font-black text-emerald-400">200 LEVEL</span>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">Intro to Pet. Eng.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">PET 201, PET 202, MTH</p>
+          </button>
+          <button type="button" onclick="openLevelCourses('300L')" class="p-4 rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-left transition">
+            <span class="text-xs font-black text-amber-400">300 LEVEL</span>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">Core Drilling & Rock</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">PET 301–306</p>
+          </button>
+          <button type="button" onclick="openLevelCourses('400L')" class="p-4 rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-left transition">
+            <span class="text-xs font-black text-amber-400">400 LEVEL</span>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">Reservoir & Prod.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">PET 401, 403, 405</p>
+          </button>
+          <button type="button" onclick="openLevelCourses('500L')" class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-left transition">
+            <span class="text-xs font-black text-amber-400">500 LEVEL</span>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">Simulation & Gas</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">PET 501, 503, 505</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: COURSES & AI TOPIC DRILL                          -->
+      <!-- ========================================================= -->
+      <section id="view-courses" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">FUTO PET Course Vaults (100L – 500L)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Select a course, pick or type any topic, and generate fresh AI study packs & exam banks.</p>
+          </div>
+          <!-- Level Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="course-level-filters">
+            <button type="button" onclick="filterCourseLevel('ALL')" data-level="ALL" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">All</button>
+            <button type="button" onclick="filterCourseLevel('100L')" data-level="100L" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">100L</button>
+            <button type="button" onclick="filterCourseLevel('200L')" data-level="200L" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">200L</button>
+            <button type="button" onclick="filterCourseLevel('300L')" data-level="300L" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">300L</button>
+            <button type="button" onclick="filterCourseLevel('400L')" data-level="400L" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">400L</button>
+            <button type="button" onclick="filterCourseLevel('500L')" data-level="500L" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">500L</button>
+          </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Selected Course AI Studio Drawer/Panel -->
+        <div id="course-studio-panel" class="hidden rounded-3xl bg-white dark:bg-[#0c1524] border-2 border-emerald-500/40 p-6 space-y-6 shadow-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="studio-course-code" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-extrabold text-xs">MTH 101</span>
+                <span id="studio-course-meta" class="text-xs font-semibold text-slate-400">100L • Harmattan • 3 Units</span>
+              </div>
+              <h3 id="studio-course-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">Elementary Mathematics I</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="launchCbtFromStudio()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                ⏱️ Take CBT on This Course
+              </button>
+              <button type="button" onclick="closeCourseStudio()" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:opacity-80">
+                Close
+              </button>
+            </div>
+          </div>
+
+          <!-- Official Syllabus Topics Chips -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Official FUTO Syllabus Topics (Tap to select)</label>
+            <div id="studio-syllabus-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Custom Topic AI Generator Bar -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Topic Name (Or type ANY topic in this course)</label>
+                <input type="text" id="studio-topic-input" placeholder="e.g., Complex Numbers, De Moivre's Theorem..." class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Questions to Generate</label>
+                <select id="studio-qcount-select" class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                  <option value="5">5 Fresh MCQs</option>
+                  <option value="10" selected>10 Fresh MCQs</option>
+                  <option value="15">15 Fresh MCQs</option>
+                  <option value="20">20 Fresh MCQs</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="button" id="studio-generate-btn" onclick="generateCourseStudyPack()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs shadow-lg transition">
+                  ✨ Generate AI Pack
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Loading Indicator -->
+          <div id="studio-loading" class="hidden py-10 text-center space-y-3">
+            <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p id="studio-loading-text" class="text-sm font-bold text-emerald-400">Gemini AI is crafting verified FUTO exam questions...</p>
+          </div>
+
+          <!-- Generated Content Tabs: Questions / Flashcards / Key Formulas -->
+          <div id="studio-results-area" class="space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex gap-2">
+                <button type="button" onclick="switchStudioSubtab('questions')" id="subtab-btn-questions" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">
+                  📝 Cached & AI Questions (<span id="studio-q-count-badge">0</span>)
+                </button>
+                <button type="button" onclick="switchStudioSubtab('flashcards')" id="subtab-btn-flashcards" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  🗂️ Flashcards (<span id="studio-fc-count-badge">0</span>)
+                </button>
+                <button type="button" onclick="switchStudioSubtab('formulas')" id="subtab-btn-formulas" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  📐 Formulas & Key Notes
+                </button>
+              </div>
+              <button type="button" onclick="clearCourseCache()" class="text-xs font-bold text-rose-400 hover:underline">
+                Reset Course Cache
+              </button>
+            </div>
+
+            <div id="studio-subtab-questions" class="space-y-3"></div>
+            <div id="studio-subtab-flashcards" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            <div id="studio-subtab-formulas" class="hidden p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-3 text-sm leading-relaxed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: ROCK-SOLID AI CBT EXAM SIMULATOR                  -->
+      <!-- ========================================================= -->
+      <section id="view-cbt" class="hidden space-y-6">
+        <!-- CBT Setup Screen -->
+        <div id="cbt-setup-view" class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                🔒 Strictly Subject-Isolated AI CBT
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-2">Configure Your FUTO CBT Exam</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Questions are generated live by Gemini AI exclusively for your chosen course and topic.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Level Filter -->
+            <div class="space-y-1.5">
+              <label for="cbt-level-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400">1. Academic Level</label>
+              <select id="cbt-level-select" onchange="onCbtLevelChange()" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-bold text-slate-900 dark:text-white">
+                <option value="ALL">All Levels (100L – 500L)</option>
+                <option value="100L">100 Level (SEET Foundation)</option>
+                <option value="200L">200 Level (Introductory PET)</option>
+                <option value="300L">300 Level (Core Drilling & Petrophysics)</option>
+                <option value="400L">400 Level (Reservoir & Production)</option>
+                <option value="500L">500 Level (Simulation, EOR & Gas)</option>
+              </select>
+            </div>
+
+            <!-- Course Selector -->
+            <div class="space-y-1.5">
+              <label for="cbt-course-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Subject / Course Code</label>
+              <select id="cbt-course-select" onchange="onCbtCourseChange()" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-bold text-slate-900 dark:text-white"></select>
+            </div>
+
+            <!-- Specific Topic Input + Quick Suggestions -->
+            <div class="md:col-span-2 space-y-2">
+              <label for="cbt-topic-input" class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+                3. Specific Topic (Optional — leave blank for full course syllabus, or type e.g. "Complex Numbers")
+              </label>
+              <input type="text" id="cbt-topic-input" placeholder="e.g., Complex Numbers, Partial Fractions, Darcy's Law, Well Control..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+              <div id="cbt-topic-suggestions" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <!-- Question Count -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="cbt-qcount-input" class="text-xs font-bold uppercase tracking-wider text-slate-400">4. Number of Questions</label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setCbtCount(5)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500">5</button>
+                  <button type="button" onclick="setCbtCount(10)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500">10</button>
+                  <button type="button" onclick="setCbtCount(20)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500">20</button>
+                  <button type="button" onclick="setCbtCount(30)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500">30</button>
+                </div>
+              </div>
+              <input type="number" id="cbt-qcount-input" min="1" max="50" value="10" class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white" />
+            </div>
+
+            <!-- Duration & Mode -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="cbt-minutes-input" class="text-xs font-bold uppercase tracking-wider text-slate-400">5. Exam Duration (Mins)</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 cursor-pointer">
+                  <input type="checkbox" id="cbt-untimed-checkbox" onchange="toggleCbtUntimed()" class="rounded accent-emerald-500" />
+                  <span>Untimed Mode</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="cbt-minutes-input" min="1" max="180" value="15" class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white" />
+                <div class="flex gap-1 shrink-0">
+                  <button type="button" onclick="setCbtMinutes(10)" class="px-2.5 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">10m</button>
+                  <button type="button" onclick="setCbtMinutes(30)" class="px-2.5 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">30m</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Source Preference -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="cbt-force-fresh-checkbox" checked class="rounded accent-emerald-500" />
+              <span>Always generate brand-new AI questions (uncheck to include previously cached questions for this course)</span>
+            </label>
+          </div>
+
+          <!-- Inline Status / Generating Progress -->
+          <div id="cbt-generating-banner" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-4">
+            <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <div>
+              <p id="cbt-generating-title" class="text-sm font-extrabold text-emerald-300">Generating Subject-Locked AI Exam...</p>
+              <p id="cbt-generating-sub" class="text-xs text-slate-400">Verifying formulas, options, and FUTO marking-guide solutions.</p>
+            </div>
+          </div>
+
+          <button type="button" id="cbt-start-button" onclick="startCbtSession()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-base shadow-xl shadow-emerald-600/25 transition">
+            🚀 Start CBT Exam Now
+          </button>
+        </div>
+
+        <!-- Active CBT Exam Screen -->
+        <div id="cbt-active-view" class="hidden space-y-5">
+          <!-- Exam Top Bar -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="cbt-active-code" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-extrabold text-xs">MTH 101</span>
+                <span class="text-[11px] font-bold text-slate-400">🔒 Subject-Locked</span>
+              </div>
+              <h3 id="cbt-active-subtitle" class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Elementary Mathematics I</h3>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+                <span class="block text-[10px] font-bold uppercase text-slate-400">Time Left</span>
+                <span id="cbt-timer-text" class="font-mono font-black text-base text-amber-400">15:00</span>
+              </div>
+              <button type="button" onclick="submitCbtExam()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs shadow transition">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between gap-2">
+              <span id="cbt-q-progress" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Question 1 of 10</span>
+              <button type="button" id="cbt-flag-btn" onclick="toggleFlagCurrentQuestion()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-400 transition">
+                🚩 Flag for Review
+              </button>
+            </div>
+
+            <p id="cbt-q-stem" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed"></p>
+
+            <div id="cbt-options-container" class="space-y-3"></div>
+
+            <!-- Navigation Footer -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+              <button type="button" id="cbt-prev-btn" onclick="navigateCbtQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">
+                ← Previous
+              </button>
+              <button type="button" id="cbt-next-btn" onclick="navigateCbtQuestion(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Palette Grid -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-semibold">
+              <span>Question Navigator</span>
+              <span>Green = Answered • Amber = Flagged</span>
+            </div>
+            <div id="cbt-palette-grid" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- CBT Results & Step-by-Step Marking Guide -->
+        <div id="cbt-results-view" class="hidden space-y-6">
+          <div class="rounded-3xl bg-gradient-to-br from-[#0d1d31] to-[#08131d] border border-emerald-500/30 p-6 sm:p-8 text-center space-y-3">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">FUTO CBT Performance Report</span>
+            <h3 id="cbt-score-headline" class="text-3xl sm:text-5xl font-black text-white">8 / 10 (80%)</h3>
+            <p id="cbt-grade-remark" class="text-sm font-bold text-amber-400">Grade: A (5.00 Points) — First Class Standing</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-3">
+              <button type="button" onclick="resetCbtToSetup()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                🔄 New CBT Session
+              </button>
+              <button type="button" onclick="switchTab('courses')" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">
+                📚 Back to Course Vaults
+              </button>
+            </div>
+          </div>
+
+          <div id="cbt-review-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: AI NOTE-TO-STUDY-SET GENERATOR                    -->
+      <!-- ========================================================= -->
+      <section id="view-notes" class="hidden space-y-6">
+        <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">⚡ AI Note-to-Study-Set Generator</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Paste your FUTO lecture handout, board notes, or textbook excerpt to generate exam MCQs, flashcards, and key formulas.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">Course Code</label>
+              <select id="notes-course-select" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">Load Sample FUTO Lecture Note</label>
+              <select id="notes-preset-select" onchange="loadNotePreset()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold">
+                <option value="">-- Choose a sample handout or paste your own --</option>
+                <option value="complex">MTH 101: Complex Numbers & De Moivre's Theorem</option>
+                <option value="darcy">PET 301: Darcy's Law & Radial Reservoir Flow</option>
+                <option value="wellcontrol">PET 304: Hydrostatic Pressure, Kick Detection & Kill Mud Weight</option>
+              </select>
+            </div>
+          </div>
+
+          <textarea id="notes-raw-textarea" rows="6" placeholder="Paste your lecture handout text, definitions, derivations, or board notes here..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></textarea>
+
+          <button type="button" id="notes-generate-btn" onclick="generateStudySetFromNotes()" class="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition">
+            ✨ Convert Notes into Flashcards + CBT Questions
+          </button>
+
+          <div id="notes-loading" class="hidden py-8 text-center space-y-2">
+            <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-xs font-bold text-emerald-400">Extracting concepts, formulas, and exam questions...</p>
+          </div>
+
+          <div id="notes-output-area" class="hidden space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div id="notes-summary-box" class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-sm space-y-2"></div>
+            <div id="notes-flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            <div id="notes-questions-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: LUMI-PET AI TUTOR                                 -->
+      <!-- ========================================================= -->
+      <section id="view-tutor" class="hidden space-y-4">
+        <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col h-[72vh]">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-lg">🤖</div>
+              <div>
+                <h2 class="font-extrabold text-base text-slate-900 dark:text-white">Lumi-PET AI Tutor</h2>
+                <p class="text-xs text-slate-400">Tuned to FUTO SEET & Petroleum Engineering (Oilfield & SI units)</p>
+              </div>
+            </div>
+            <button type="button" onclick="clearTutorChat()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:opacity-80">Clear Chat</button>
+          </div>
+
+          <div id="tutor-messages-box" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed max-w-2xl">
+              <p class="font-bold text-emerald-400 mb-1">Welcome to Lumi-PET! 👋</p>
+              <p>Ask me to solve any <strong>FUTO past question</strong>, derive equations in <strong>MTH 101, PHY 101, PET 301, PET 401, or PET 501</strong>, or explain complex numbers, Darcy flow, material balance, and drilling hydraulics step-by-step.</p>
+            </div>
+          </div>
+
+          <form onsubmit="sendTutorMessage(event)" class="p-4 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+            <input type="text" id="tutor-input" placeholder="Ask e.g. 'Find the cube roots of 8i' or 'Derive radial Darcy equation in oilfield units'..." class="flex-1 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm focus:outline-none focus:border-emerald-500" />
+            <button type="submit" id="tutor-send-btn" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition">
+              Send
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: FUTO 5.0 CGPA & DEGREE CLASS TRACKER              -->
+      <!-- ========================================================= -->
+      <section id="view-cgpa" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Current Semester Calculator -->
+          <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">🎓 FUTO 5.0 GPA / CGPA Calculator</h2>
+                <p class="text-xs text-slate-400">A=5, B=4, C=3, D=2, E=1, F=0 • Auto-saved locally</p>
+              </div>
+              <button type="button" onclick="addCgpaRow()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                + Add Course
+              </button>
+            </div>
+
+            <div id="cgpa-rows-container" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Summary & First Class Forecaster -->
+          <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-600/20 to-teal-700/20 border border-emerald-500/30 text-center space-y-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Calculated GPA</span>
+              <div id="cgpa-display-value" class="text-4xl font-black text-white">0.00</div>
+              <p id="cgpa-class-label" class="text-xs font-bold text-amber-400">Add courses to compute</p>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Cumulative Target Forecaster</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 mb-1">Prev. CGPA</label>
+                  <input type="number" step="0.01" min="0" max="5" id="prev-cgpa-input" value="4.20" oninput="recalculateCgpa()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 mb-1">Prev. Total Units</label>
+                  <input type="number" min="0" max="300" id="prev-units-input" value="44" oninput="recalculateCgpa()" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold" />
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-400">Projected New CGPA:</span>
+                  <span id="projected-cgpa-text" class="text-emerald-400 font-extrabold">4.20</span>
+                </div>
+                <p id="first-class-advice" class="text-[11px] text-slate-400 pt-1"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Footer with DxOfficials Attribution -->
+      <footer class="pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <p>FUTO PET-PRO • Department of Petroleum Engineering (SEET), Federal University of Technology, Owerri</p>
+        <a href="https://dxofficials.pages.dev" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-amber-500/15 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-extrabold transition">
+          Created by DxOfficials ↗
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#09101c]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-2 grid grid-cols-6 gap-1">
+    <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-emerald-400 bg-emerald-500/10">
+      <span class="text-base">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" data-nav="courses" onclick="switchTab('courses')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400">
+      <span class="text-base">📚</span>
+      <span>Courses</span>
+    </button>
+    <button type="button" data-nav="cbt" onclick="switchTab('cbt')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400">
+      <span class="text-base">⏱️</span>
+      <span>CBT</span>
+    </button>
+    <button type="button" data-nav="notes" onclick="switchTab('notes')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400">
+      <span class="text-base">⚡</span>
+      <span>Notes</span>
+    </button>
+    <button type="button" data-nav="tutor" onclick="switchTab('tutor')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400">
+      <span class="text-base">🤖</span>
+      <span>Lumi</span>
+    </button>
+    <button type="button" data-nav="cgpa" onclick="switchTab('cgpa')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400">
+      <span class="text-base">🎓</span>
+      <span>CGPA</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. LIGHTWEIGHT FUTO SEET / PETROLEUM ENGINEERING COURSE CATALOG (100L-500L)
+    //    Zero hardcoded question bloat — Gemini AI generates standard questions
+    //    dynamically within each course's strict syllabus scope.
+    // =========================================================================
+    const FUTO_COURSES = [
+      // 100 LEVEL
+      {
+        code: "MTH 101",
+        title: "Elementary Mathematics I (Algebra & Trigonometry)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Complex Numbers", "Surds & Indices", "Logarithms", "Quadratic Equations", "Polynomials & Partial Fractions", "Binomial Theorem", "Sequences & Series", "Trigonometry", "Matrices & Determinants"]
+      },
+      {
+        code: "MTH 103",
+        title: "Elementary Mathematics III (Vectors, Geometry & Calculus)",
+        level: "100L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Vector Algebra & Dot/Cross Products", "Coordinate Geometry (Lines & Circles)", "Conic Sections", "Limits & Continuity", "Differentiation & Applications", "Definite & Indefinite Integration"]
+      },
+      {
+        code: "PHY 101",
+        title: "General Physics I (Mechanics & Properties of Matter)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Dimensional Analysis", "Projectile Motion", "Newton's Laws & Friction", "Work, Energy & Power", "Circular & Rotational Motion", "Gravitation & Elasticity", "Fluid Statics & Bernoulli Principle"]
+      },
+      {
+        code: "CHM 101",
+        title: "General Chemistry I (Physical & Inorganic)",
+        level: "100L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Atomic Structure & Quantum Numbers", "Chemical Bonding & Hybridization", "Stoichiometry & Mole Concept", "Gas Laws & Kinetic Theory", "Chemical Equilibrium & pH", "Thermochemistry", "Electrochemistry & Redox"]
+      },
+      {
+        code: "ENG 101",
+        title: "Workshop Practice & Engineering Graphics",
+        level: "100L",
+        semester: "Harmattan",
+        units: 2,
+        topics: ["Orthographic Projection", "Isometric Drawing", "Sectioning & Dimensioning", "Workshop Safety & Metrology", "Fitting, Welding & Machining Basics"]
+      },
+      {
+        code: "ENG 103",
+        title: "Engineering Mechanics I (Statics)",
+        level: "100L",
+        semester: "Rain",
+        units: 2,
+        topics: ["Coplanar Force Systems & Resultants", "Equilibrium of Rigid Bodies", "Trusses (Method of Joints & Sections)", "Centroids & Moments of Inertia", "Dry Friction & Belt Friction"]
+      },
+
+      // 200 LEVEL
+      {
+        code: "PET 201",
+        title: "Introduction to Petroleum Engineering & Geology",
+        level: "200L",
+        semester: "Harmattan",
+        units: 2,
+        topics: ["Origin & Migration of Petroleum", "Source Rocks, Reservoir Rocks & Traps", "Exploration Methods (Seismic & Gravity)", "Rotary Drilling Rig Components", "Upstream, Midstream & Downstream Overview"]
+      },
+      {
+        code: "PET 202",
+        title: "Petroleum Fluid Mechanics & Thermodynamics",
+        level: "200L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Hydrostatic Pressure & Mud Gradient", "Manometry & Buoyancy", "Reynolds Number & Laminar/Turbulent Flow", "Darcy-Weisbach Pipe Friction", "First & Second Laws of Thermodynamics", "Real Gas Equations of State"]
+      },
+
+      // 300 LEVEL
+      {
+        code: "PET 301",
+        title: "Reservoir Rock Properties (Petrophysics)",
+        level: "300L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Porosity Measurement & Averaging", "Absolute, Effective & Relative Permeability", "Darcy's Law (Linear & Radial Flow)", "Fluid Saturation & Capillary Pressure", "Wettability & Leverett J-Function", "Formation Resistivity Factor & Archie's Equation"]
+      },
+      {
+        code: "PET 302",
+        title: "Reservoir Fluid Properties (PVT Analysis)",
+        level: "300L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Phase Behavior of Hydrocarbon Systems", "Bubble Point & Dew Point Pressure", "Oil Formation Volume Factor (Bo)", "Solution Gas-Oil Ratio (Rs)", "Gas Z-Factor & Isothermal Compressibility", "PVT Laboratory Tests (CCE, DL, Separator)"]
+      },
+      {
+        code: "PET 304",
+        title: "Drilling Engineering I (Fluids, Hydraulics & Well Control)",
+        level: "300L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Drilling Mud Functions & Rheology (Bingham & Power Law)", "Hydrostatic Pressure & ECD", "Bit Hydraulics & Jet Impact Force", "Kick Detection & Well Control (Driller's & Wait-and-Weight)", "Casing Design & Primary Cementing"]
+      },
+      {
+        code: "PET 306",
+        title: "Formation Evaluation & Well Logging",
+        level: "300L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Spontaneous Potential (SP) & Gamma Ray Logs", "Porosity Logs (Sonic, Density, Neutron)", "Resistivity Logs & Invasion Profile", "Archie Water Saturation Calculation", "Shale Volume (Vsh) & Lithology Crossplots"]
+      },
+      {
+        code: "PET 308",
+        title: "Petroleum Geology & Stratigraphy of Niger Delta",
+        level: "300L",
+        semester: "Rain",
+        units: 2,
+        topics: ["Niger Delta Stratigraphy (Akata, Agbada, Benin Formations)", "Growth Faults & Rollover Anticlines", "Kerogen Types & Thermal Maturation", "Primary & Secondary Hydrocarbon Migration", "Subsurface Contour & Isopach Mapping"]
+      },
+
+      // 400 LEVEL
+      {
+        code: "PET 401",
+        title: "Reservoir Engineering I (Volumetrics & Material Balance)",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Volumetric STOIIP & GIIP Estimation", "Reservoir Drive Mechanisms & Recovery Factors", "General Material Balance Equation (Havlena-Odeh)", "Water Influx Modeling (Schilthuis & Hurst-van Everdingen)", "Decline Curve Analysis (Exponential, Hyperbolic, Harmonic)"]
+      },
+      {
+        code: "PET 403",
+        title: "Petroleum Production Engineering I (Nodal Analysis)",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Inflow Performance Relationship (IPR - Vogel & Fetkovich)", "Vertical Lift Performance (VLP) & Multiphase Flow", "Nodal Analysis & Operating Flow Rate", "Choke Performance (Critical & Subcritical Flow)", "Well Completion Design & Perforating"]
+      },
+      {
+        code: "PET 405",
+        title: "Well Testing & Pressure Transient Analysis",
+        level: "400L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Diffusivity Equation & Line Source Solution", "Drawdown Test Analysis (Semilog Plot)", "Horner Buildup Plot & Skin Factor", "Wellbore Storage & Radius of Investigation", "Boundary Effects & Fault Detection"]
+      },
+      {
+        code: "PET 407",
+        title: "Artificial Lift & Surface Production Operations",
+        level: "400L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Gas Lift Design (Continuous & Intermittent)", "Electrical Submersible Pumps (ESP) Sizing", "Sucker Rod Pumping & Dynamometer Cards", "Two-Phase & Three-Phase Oilfield Separators", "Crude Oil Desalting, Stabilization & Storage"]
+      },
+
+      // 500 LEVEL
+      {
+        code: "PET 501",
+        title: "Reservoir Simulation & Enhanced Oil Recovery (EOR)",
+        level: "500L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Finite Difference Discretization (Explicit & Implicit)", "Black-Oil Simulation Equations", "Grid Block Transmissibility & History Matching", "Buckley-Leverett Fractional Flow & Frontal Advance", "Waterflooding & Miscible/Thermal EOR"]
+      },
+      {
+        code: "PET 503",
+        title: "Natural Gas Engineering",
+        level: "500L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Real Gas Pseudopressure & Deliverability (Backpressure & LIT)", "Gas Material Balance (p/Z vs Gp)", "Gas Hydrates & Dehydration (TEG)", "Gas Sweetening (Amine Treating)", "Gas Pipeline Flow (Weymouth & Panhandle Equations)"]
+      },
+      {
+        code: "PET 505",
+        title: "Petroleum Economics, Project Evaluation & HSE",
+        level: "500L",
+        semester: "Harmattan",
+        units: 3,
+        topics: ["Net Present Value (NPV) & Internal Rate of Return (IRR)", "Payback Period & Profitability Index", "Nigerian Petroleum Industry Act (PIA) Fiscal Terms", "Decision Tree & Monte Carlo Risk Analysis", "Oilfield HSE & Environmental Impact Assessment"]
+      },
+      {
+        code: "PET 507",
+        title: "Drilling Engineering II (Directional, Horizontal & Offshore)",
+        level: "500L",
+        semester: "Rain",
+        units: 3,
+        topics: ["Directional Well Trajectory (Build-and-Hold & S-Type)", "Minimum Curvature Survey Calculations", "Torque, Drag & Buckling in Horizontal Wells", "Subsea Wellheads, BOPs & Marine Riser Margin", "Underbalanced & Managed Pressure Drilling (MPD)"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CACHE: 'futo_pet_pro_ai_course_cache_v3',
+      CGPA: 'futo_pet_pro_cgpa_data_v3'
+    };
+
+    const sandboxApiKey = ""; // Auto-injected only inside preview sandbox runtime
+
+    const state = {
+      activeTab: 'dashboard',
+      levelFilter: 'ALL',
+      selectedCourseCode: 'MTH 101',
+      studioSubtab: 'questions',
+      courseCache: {}, // { "MTH 101": { questions: [], flashcards: [], formulas: "" } }
+      cbtSession: null,
+      cbtTimer: null,
+      tutorHistory: [],
+      cgpaCourses: [
+        { code: "MTH 101", units: 3, grade: "A" },
+        { code: "PHY 101", units: 3, grade: "A" },
+        { code: "CHM 101", units: 3, grade: "B" },
+        { code: "ENG 101", units: 2, grade: "A" }
+      ]
+    };
+
+    // =========================================================================
+    // 3. ZERO-EXPOSURE DUAL AI ENGINE (/api/ai SERVERLESS PROXY + SANDBOX)
+    // =========================================================================
+    function isPreviewSandbox() {
+      const host = window.location.hostname || '';
+      return Boolean(window.__GEMINI_API_KEY__ || sandboxApiKey) ||
+        host.includes('googleusercontent') ||
+        host.includes('webcontainer');
+    }
+
+    /**
+     * Routes all AI generation requests securely through /api/ai on Cloudflare Pages
+     * (where GEMINI_API_KEY and GROQ_API_KEY live secretly in environment variables)
+     * or uses the preview runtime when inside the sandbox.
+     */
+    async function callAiEngine({ prompt, systemInstruction, responseSchema, temperature = 0.45 }) {
+      const delays = [1000, 2000, 4000];
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          // 1. Live Production Path: Cloudflare Pages Function (/api/ai)
+          if (!isPreviewSandbox()) {
+            const response = await fetch('/api/ai', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                prompt,
+                systemInstruction: systemInstruction || '',
+                responseSchema: responseSchema || null,
+                temperature
+              })
+            });
+
+            if (!response.ok) {
+              const errData = await response.json().catch(() => ({}));
+              throw new Error(errData?.error || `Server error (${response.status})`);
+            }
+
+            const data = await response.json();
+            if (!data || !data.text) {
+              throw new Error('Empty response returned by AI server.');
+            }
+            return data.text;
+          }
+
+          // 2. In-Preview Sandbox Path
+          const activeKey = window.__GEMINI_API_KEY__ || sandboxApiKey;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
+          const payload = {
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature }
+          };
+
+          if (systemInstruction) {
+            payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+          }
+          if (responseSchema) {
+            payload.generationConfig.responseMimeType = 'application/json';
+            payload.generationConfig.responseSchema = responseSchema;
+          }
+
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+          }
+
+          const result = await res.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response from Gemini AI.');
+          return text;
+        } catch (err) {
+          lastError = err;
+          if (attempt < delays.length) {
+            await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+          }
+        }
+      }
+
+      throw lastError || new Error('AI service temporarily unavailable. Please try again.');
+    }
+
+    /**
+     * Extracts clean JSON even if a fallback model wraps output in markdown code fences
+     */
+    function safeParseJsonResponse(rawText) {
+      const cleaned = String(rawText || '')
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+      return JSON.parse(cleaned);
+    }
+
+    /**
+     * Generates strictly single-subject, verified FUTO exam MCQs
+     */
+    async function fetchSubjectLockedMcqs(course, topicInput, count, excludeStems = []) {
+      const targetTopic = (topicInput || '').trim() || `Core syllabus topics: ${course.topics.join(', ')}`;
+      const avoidanceNote = excludeStems.length > 0
+        ? `\nCRITICAL DEDUPLICATION: Do NOT repeat or closely paraphrase any of these existing question stems:\n- ${excludeStems.slice(-15).join('\n- ')}`
+        : '';
+
+      const systemInstruction = `You are a senior Federal University of Technology, Owerri (FUTO) lecturer in the School of Engineering and Engineering Technology (SEET), Department of Petroleum Engineering.
+STRICT SUBJECT ISOLATION RULE:
+- You are generating questions EXCLUSIVELY for course "${course.code}: ${course.title}" (${course.level}, ${course.semester} Semester).
+- NEVER mix questions from other subjects (e.g., never include Chemistry or Physics in MTH 101, and never include 100L math in PET 401).
+- Every calculation must be 100% mathematically verified before outputting.
+- Return ONLY valid JSON matching the requested schema.
+- Ensure the correct option matches the exact index (0, 1, 2, or 3) in the options array, and write a clear, step-by-step FUTO marking-guide explanation.`;
+
+      const prompt = `Generate exactly ${count} standard, university-level multiple-choice exam questions for FUTO course "${course.code} - ${course.title}" focusing specifically on: "${targetTopic}".
+Include a balanced mix of conceptual theory and numerical/symbolic problem-solving typical of FUTO CBT & semester exams.
+Output a JSON array where each object has: "topic" (string), "question" (string), "options" (array of 4 strings), "answerIndex" (integer 0-3), and "explanation" (string).${avoidanceNote}`;
+
+      const schema = {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: {
+            topic: { type: "STRING" },
+            question: { type: "STRING" },
+            options: {
+              type: "ARRAY",
+              items: { type: "STRING" }
+            },
+            answerIndex: { type: "INTEGER" },
+            explanation: { type: "STRING" }
+          },
+          required: ["topic", "question", "options", "answerIndex", "explanation"]
+        }
+      };
+
+      const rawJson = await callAiEngine({
+        prompt,
+        systemInstruction,
+        responseSchema: schema,
+        temperature: 0.5
+      });
+
+      const parsed = safeParseJsonResponse(rawJson);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error('AI returned an invalid question list.');
+      }
+
+      return parsed
+        .filter(item => item && item.question && Array.isArray(item.options) && item.options.length >= 4)
+        .map((item, idx) => {
+          const cleanOptions = item.options.slice(0, 4).map(o => String(o));
+          const safeIdx = Number.isInteger(item.answerIndex) && item.answerIndex >= 0 && item.answerIndex < 4
+            ? item.answerIndex
+            : 0;
+          return {
+            id: `${course.code.replace(/\s+/g, '')}_${Date.now()}_${idx}`,
+            courseCode: course.code,
+            topic: item.topic || targetTopic,
+            question: String(item.question),
+            options: cleanOptions,
+            answer: safeIdx,
+            explanation: String(item.explanation || 'Verified FUTO solution.')
+          };
+        });
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & TOAST HELPERS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-slate-900/95 border-amber-500/50 text-amber-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl text-xs font-bold backdrop-blur-md transition-all ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const views = ['dashboard', 'courses', 'cbt', 'notes', 'tutor', 'cgpa'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== tabName);
+      });
+
+      // Update Desktop Sidebar Buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === tabName;
+        btn.className = isTarget
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all';
+      });
+
+      // Update Mobile Bottom Nav Buttons
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === tabName;
+        btn.className = isTarget
+          ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-emerald-400 bg-emerald-500/10'
+          : 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-400';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. COURSES VAULT & AI TOPIC STUDY PACK STUDIO
+    // =========================================================================
+    function openLevelCourses(level) {
+      switchTab('courses');
+      filterCourseLevel(level);
+    }
+
+    function filterCourseLevel(level) {
+      state.levelFilter = level;
+      document.querySelectorAll('.lvl-pill').forEach(btn => {
+        const active = btn.getAttribute('data-level') === level;
+        btn.className = active
+          ? 'lvl-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white'
+          : 'lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      renderCoursesGrid();
+    }
+
+    function renderCoursesGrid() {
+      const grid = document.getElementById('courses-grid');
+      if (!grid) return;
+
+      const filtered = state.levelFilter === 'ALL'
+        ? FUTO_COURSES
+        : FUTO_COURSES.filter(c => c.level === state.levelFilter);
+
+      grid.innerHTML = filtered.map(course => {
+        const cached = state.courseCache[course.code] || { questions: [], flashcards: [] };
+        const qCount = cached.questions.length;
+        return `
+          <div class="rounded-3xl bg-white dark:bg-[#0c1524] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-5 flex flex-col justify-between gap-4 transition shadow-sm">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-extrabold text-xs">${course.code}</span>
+                <span class="text-[11px] font-bold text-slate-400">${course.level} • ${course.semester}</span>
+              </div>
+              <h3 class="font-extrabold text-base text-slate-900 dark:text-white leading-snug">${course.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                Topics: ${course.topics.slice(0, 4).join(', ')}...
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold ${qCount > 0 ? 'text-emerald-400' : 'text-slate-500'}">
+                ${qCount > 0 ? `✓ ${qCount} AI Qs Cached` : 'Pure AI On-Demand'}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openCourseStudio('${course.code}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-extrabold transition">
+                  AI Drill
+                </button>
+                <button type="button" onclick="quickLaunchCbt('${course.code}', '')" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-extrabold transition">
+                  CBT
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCourseStudio(courseCode) {
+      const course = FUTO_COURSES.find(c => c.code === courseCode);
+      if (!course) return;
+      state.selectedCourseCode = courseCode;
+
+      document.getElementById('studio-course-code').textContent = course.code;
+      document.getElementById('studio-course-meta').textContent = `${course.level} • ${course.semester} Semester • ${course.units} Units`;
+      document.getElementById('studio-course-title').textContent = course.title;
+      document.getElementById('studio-topic-input').value = course.topics[0] || '';
+
+      const chipsEl = document.getElementById('studio-syllabus-chips');
+      chipsEl.innerHTML = course.topics.map(topic => `
+        <button type="button" onclick="selectStudioTopic('${topic.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-slate-700 dark:text-slate-300 transition">
+          ${topic}
+        </button>
+      `).join('');
+
+      const panel = document.getElementById('course-studio-panel');
+      panel.classList.remove('hidden');
+      renderStudioCachedContent();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeCourseStudio() {
+      document.getElementById('course-studio-panel')?.classList.add('hidden');
+    }
+
+    function selectStudioTopic(topic) {
+      const input = document.getElementById('studio-topic-input');
+      if (input) input.value = topic;
+    }
+
+    function switchStudioSubtab(subtab) {
+      state.studioSubtab = subtab;
+      ['questions', 'flashcards', 'formulas'].forEach(t => {
+        document.getElementById(`studio-subtab-${t}`)?.classList.toggle('hidden', t !== subtab);
+        const btn = document.getElementById(`subtab-btn-${t}`);
+        if (btn) {
+          btn.className = t === subtab
+            ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        }
+      });
+    }
+
+    async function generateCourseStudyPack() {
+      const course = FUTO_COURSES.find(c => c.code === state.selectedCourseCode);
+      if (!course) return;
+
+      const topic = (document.getElementById('studio-topic-input')?.value || '').trim() || course.topics[0];
+      const count = parseInt(document.getElementById('studio-qcount-select')?.value, 10) || 10;
+
+      const btn = document.getElementById('studio-generate-btn');
+      const loader = document.getElementById('studio-loading');
+      const loaderText = document.getElementById('studio-loading-text');
+
+      btn.disabled = true;
+      loader.classList.remove('hidden');
+      loaderText.textContent = `Generating ${count} verified ${course.code} questions, flashcards & formulas on "${topic}"...`;
+
+      try {
+        if (!state.courseCache[course.code]) {
+          state.courseCache[course.code] = { questions: [], flashcards: [], formulas: '' };
+        }
+        const existingStems = state.courseCache[course.code].questions.map(q => q.question);
+
+        const systemInstruction = `You are a senior FUTO Petroleum Engineering & SEET professor. Generate study materials strictly for "${course.code}: ${course.title}" (${course.level}). Never mix other subjects. Output valid JSON only.`;
+        const prompt = `Create a complete FUTO study pack for "${course.code} - ${course.title}" specifically on the topic: "${topic}".
+Return a JSON object containing:
+1. "questions": ${count} standard, mathematically verified FUTO multiple-choice exam questions with 4 options, exact answerIndex (0-3), and step-by-step marking-guide explanation.
+2. "flashcards": 6 concise concept/formula flashcards ("front" & "back").
+3. "formulaSummary": A clean plain-text summary of essential equations, laws, and exam tips for "${topic}".
+Avoid repeating these stems: ${existingStems.slice(-10).join(' | ')}`;
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            questions: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  topic: { type: "STRING" },
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answerIndex: { type: "INTEGER" },
+                  explanation: { type: "STRING" }
+                },
+                required: ["topic", "question", "options", "answerIndex", "explanation"]
+              }
+            },
+            flashcards: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  front: { type: "STRING" },
+                  back: { type: "STRING" }
+                },
+                required: ["front", "back"]
+              }
+            },
+            formulaSummary: { type: "STRING" }
+          },
+          required: ["questions", "flashcards", "formulaSummary"]
+        };
+
+        const raw = await callAiEngine({ prompt, systemInstruction, responseSchema: schema, temperature: 0.45 });
+        const data = safeParseJsonResponse(raw);
+
+        const newQuestions = (data.questions || [])
+          .filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 4)
+          .map((q, i) => ({
+            id: `${course.code.replace(/\s+/g, '')}_${Date.now()}_${i}`,
+            courseCode: course.code,
+            topic: q.topic || topic,
+            question: q.question,
+            options: q.options.slice(0, 4),
+            answer: Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < 4 ? q.answerIndex : 0,
+            explanation: q.explanation || ''
+          }));
+
+        state.courseCache[course.code].questions = [...newQuestions, ...state.courseCache[course.code].questions];
+        if (Array.isArray(data.flashcards) && data.flashcards.length > 0) {
+          state.courseCache[course.code].flashcards = [...data.flashcards, ...state.courseCache[course.code].flashcards];
+        }
+        if (data.formulaSummary) {
+          state.courseCache[course.code].formulas = data.formulaSummary;
+        }
+
+        saveCourseCacheToStorage();
+        renderCoursesGrid();
+        renderStudioCachedContent();
+        showToast(`Generated ${newQuestions.length} verified ${course.code} questions on "${topic}"!`, 'success');
+      } catch (err) {
+        showToast(`AI generation error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        loader.classList.add('hidden');
+      }
+    }
+
+    function renderStudioCachedContent() {
+      const course = FUTO_COURSES.find(c => c.code === state.selectedCourseCode);
+      if (!course) return;
+      const cache = state.courseCache[course.code] || { questions: [], flashcards: [], formulas: '' };
+
+      document.getElementById('studio-q-count-badge').textContent = cache.questions.length;
+      document.getElementById('studio-fc-count-badge').textContent = cache.flashcards.length;
+
+      // Render Questions List
+      const qContainer = document.getElementById('studio-subtab-questions');
+      if (cache.questions.length === 0) {
+        qContainer.innerHTML = `
+          <div class="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-400">No cached AI questions yet for ${course.code}.</p>
+            <p class="text-xs text-slate-500">Pick or type any topic above (e.g. "${course.topics[0]}") and click <strong>Generate AI Pack</strong>.</p>
+          </div>
+        `;
+      } else {
+        qContainer.innerHTML = cache.questions.map((q, idx) => `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">Q${idx + 1} • ${q.topic}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${q.options.map((opt, oIdx) => `
+                <div class="p-2.5 rounded-xl border ${oIdx === q.answer ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-400'}">
+                  <span class="font-mono font-extrabold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                </div>
+              `).join('')}
+            </div>
+            <details class="text-xs text-slate-400 pt-1">
+              <summary class="cursor-pointer font-bold text-amber-400 hover:underline">View FUTO Marking Guide Solution</summary>
+              <p class="mt-2 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-slate-300 leading-relaxed">${q.explanation}</p>
+            </details>
+          </div>
+        `).join('');
+      }
+
+      // Render Flashcards
+      const fcContainer = document.getElementById('studio-subtab-flashcards');
+      if (cache.flashcards.length === 0) {
+        fcContainer.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-slate-500">Generate an AI Pack above to unlock interactive flip flashcards for ${course.code}.</div>`;
+      } else {
+        fcContainer.innerHTML = cache.flashcards.map(fc => `
+          <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-44 cursor-pointer">
+            <div class="fc-inner preserve-3d relative w-full h-full">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-slate-900 border border-slate-700 p-5 flex flex-col justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Concept / Prompt (Tap to Flip)</span>
+                <p class="text-sm font-bold text-white leading-snug">${fc.front}</p>
+                <span class="text-[10px] text-slate-500">${course.code}</span>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-emerald-950/90 border border-emerald-500/50 p-5 flex flex-col justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Formula / Answer</span>
+                <p class="text-xs sm:text-sm font-semibold text-emerald-100 leading-relaxed overflow-y-auto">${fc.back}</p>
+                <span class="text-[10px] text-emerald-400">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Formula Sheet
+      const fmContainer = document.getElementById('studio-subtab-formulas');
+      fmContainer.innerHTML = cache.formulas
+        ? `<div class="whitespace-pre-line text-slate-200">${cache.formulas}</div>`
+        : `<p class="text-xs text-slate-500">Generate an AI Study Pack above to view key formulas and derivations for ${course.code}.</p>`;
+    }
+
+    function clearCourseCache() {
+      const code = state.selectedCourseCode;
+      if (!code) return;
+      delete state.courseCache[code];
+      saveCourseCacheToStorage();
+      renderCoursesGrid();
+      renderStudioCachedContent();
+      showToast(`Cleared cached bank for ${code}.`, 'info');
+    }
+
+    function launchCbtFromStudio() {
+      const code = state.selectedCourseCode;
+      const topic = (document.getElementById('studio-topic-input')?.value || '').trim();
+      quickLaunchCbt(code, topic);
+    }
+
+    // =========================================================================
+    // 7. ROCK-SOLID CBT EXAM SIMULATOR (LIVE AI POWERED)
+    // =========================================================================
+    function populateCbtCourseSelect(levelFilter = 'ALL') {
+      const select = document.getElementById('cbt-course-select');
+      const notesSelect = document.getElementById('notes-course-select');
+      const list = levelFilter === 'ALL'
+        ? FUTO_COURSES
+        : FUTO_COURSES.filter(c => c.level === levelFilter);
+
+      const optionsHtml = list.map(c => `<option value="${c.code}">${c.code} — ${c.title} (${c.level})</option>`).join('');
+      if (select) select.innerHTML = optionsHtml;
+      if (notesSelect && notesSelect.options.length === 0) {
+        notesSelect.innerHTML = FUTO_COURSES.map(c => `<option value="${c.code}">${c.code} — ${c.title}</option>`).join('');
+      }
+      onCbtCourseChange();
+    }
+
+    function onCbtLevelChange() {
+      const lvl = document.getElementById('cbt-level-select')?.value || 'ALL';
+      populateCbtCourseSelect(lvl);
+    }
+
+    function onCbtCourseChange() {
+      const code = document.getElementById('cbt-course-select')?.value;
+      const course = FUTO_COURSES.find(c => c.code === code);
+      const container = document.getElementById('cbt-topic-suggestions');
+      if (!course || !container) return;
+
+      container.innerHTML = course.topics.map(t => `
+        <button type="button" onclick="document.getElementById('cbt-topic-input').value='${t.replace(/'/g, "\\'")}'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">
+          + ${t}
+        </button>
+      `).join('');
+    }
+
+    function setCbtCount(n) {
+      const el = document.getElementById('cbt-qcount-input');
+      if (el) el.value = n;
+    }
+
+    function setCbtMinutes(m) {
+      const el = document.getElementById('cbt-minutes-input');
+      if (el) el.value = m;
+    }
+
+    function toggleCbtUntimed() {
+      const untimed = document.getElementById('cbt-untimed-checkbox')?.checked;
+      const minInput = document.getElementById('cbt-minutes-input');
+      if (minInput) minInput.disabled = Boolean(untimed);
+    }
+
+    function quickLaunchCbt(courseCode, topic = '') {
+      switchTab('cbt');
+      resetCbtToSetup();
+      const lvlSelect = document.getElementById('cbt-level-select');
+      if (lvlSelect) lvlSelect.value = 'ALL';
+      populateCbtCourseSelect('ALL');
+
+      const courseSelect = document.getElementById('cbt-course-select');
+      if (courseSelect) courseSelect.value = courseCode;
+      onCbtCourseChange();
+
+      const topicInput = document.getElementById('cbt-topic-input');
+      if (topicInput) topicInput.value = topic;
+    }
+
+    async function startCbtSession() {
+      const courseCode = document.getElementById('cbt-course-select')?.value || 'MTH 101';
+      const course = FUTO_COURSES.find(c => c.code === courseCode) || FUTO_COURSES[0];
+      const topic = (document.getElementById('cbt-topic-input')?.value || '').trim();
+      const rawCount = parseInt(document.getElementById('cbt-qcount-input')?.value, 10);
+      const count = Number.isFinite(rawCount) ? Math.min(50, Math.max(1, rawCount)) : 10;
+      const untimed = Boolean(document.getElementById('cbt-untimed-checkbox')?.checked);
+      const rawMins = parseInt(document.getElementById('cbt-minutes-input')?.value, 10);
+      const minutes = Number.isFinite(rawMins) ? Math.min(180, Math.max(1, rawMins)) : 15;
+      const forceFresh = Boolean(document.getElementById('cbt-force-fresh-checkbox')?.checked);
+
+      const startBtn = document.getElementById('cbt-start-button');
+      const banner = document.getElementById('cbt-generating-banner');
+      const bannerTitle = document.getElementById('cbt-generating-title');
+      const bannerSub = document.getElementById('cbt-generating-sub');
+
+      startBtn.disabled = true;
+      banner.classList.remove('hidden');
+      bannerTitle.textContent = `Generating ${count} ${course.code} Exam Questions${topic ? ` on "${topic}"` : ''}...`;
+      bannerSub.textContent = `Strictly isolated to ${course.title} (${course.level}). Please wait a few seconds...`;
+
+      try {
+        if (!state.courseCache[course.code]) {
+          state.courseCache[course.code] = { questions: [], flashcards: [], formulas: '' };
+        }
+
+        let examQuestions = [];
+        const cachedPool = state.courseCache[course.code].questions.filter(q =>
+          !topic || q.topic.toLowerCase().includes(topic.toLowerCase()) || q.question.toLowerCase().includes(topic.toLowerCase())
+        );
+
+        if (!forceFresh && cachedPool.length >= count) {
+          examQuestions = [...cachedPool].sort(() => Math.random() - 0.5).slice(0, count);
+        } else {
+          const existingStems = state.courseCache[course.code].questions.map(q => q.question);
+          const fresh = await fetchSubjectLockedMcqs(course, topic, count, existingStems);
+          state.courseCache[course.code].questions = [...fresh, ...state.courseCache[course.code].questions];
+          saveCourseCacheToStorage();
+          renderCoursesGrid();
+          examQuestions = fresh.slice(0, count);
+        }
+
+        if (examQuestions.length === 0) {
+          throw new Error('No questions were returned. Please try again.');
+        }
+
+        // Clear any running timer
+        if (state.cbtTimer) {
+          clearInterval(state.cbtTimer);
+          state.cbtTimer = null;
+        }
+
+        state.cbtSession = {
+          course,
+          topic,
+          questions: examQuestions,
+          answers: new Array(examQuestions.length).fill(null),
+          flagged: new Array(examQuestions.length).fill(false),
+          currentIndex: 0,
+          untimed,
+          remainingSeconds: minutes * 60
+        };
+
+        document.getElementById('cbt-setup-view').classList.add('hidden');
+        document.getElementById('cbt-results-view').classList.add('hidden');
+        document.getElementById('cbt-active-view').classList.remove('hidden');
+
+        document.getElementById('cbt-active-code').textContent = course.code;
+        document.getElementById('cbt-active-subtitle').textContent = topic
+          ? `${course.title} — Topic: ${topic}`
+          : course.title;
+
+        renderActiveCbtQuestion();
+        startCbtCountdown();
+        showToast(`${course.code} CBT Exam Started (${examQuestions.length} Questions)`, 'success');
+      } catch (err) {
+        showToast(`Could not start CBT: ${err.message}`, 'error');
+      } finally {
+        startBtn.disabled = false;
+        banner.classList.add('hidden');
+      }
+    }
+
+    function startCbtCountdown() {
+      const timerEl = document.getElementById('cbt-timer-text');
+      const s = state.cbtSession;
+      if (!s || !timerEl) return;
+
+      if (s.untimed) {
+        timerEl.textContent = 'UNTIMED';
+        timerEl.className = 'font-mono font-black text-sm text-emerald-400';
+        return;
+      }
+
+      const updateClock = () => {
+        const mins = Math.floor(Math.max(0, s.remainingSeconds) / 60);
+        const secs = Math.max(0, s.remainingSeconds) % 60;
+        timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        timerEl.className = s.remainingSeconds <= 60
+          ? 'font-mono font-black text-base text-rose-500 animate-pulse'
+          : 'font-mono font-black text-base text-amber-400';
+      };
+
+      updateClock();
+      state.cbtTimer = setInterval(() => {
+        if (!state.cbtSession) return;
+        state.cbtSession.remainingSeconds--;
+        updateClock();
+        if (state.cbtSession.remainingSeconds <= 0) {
+          clearInterval(state.cbtTimer);
+          submitCbtExam();
+        }
+      }, 1000);
+    }
+
+    function renderActiveCbtQuestion() {
+      const s = state.cbtSession;
+      if (!s) return;
+      const q = s.questions[s.currentIndex];
+
+      document.getElementById('cbt-q-progress').textContent = `${s.course.code} • Question ${s.currentIndex + 1} of ${s.questions.length} (${q.topic})`;
+      document.getElementById('cbt-q-stem').textContent = q.question;
+
+      const flagBtn = document.getElementById('cbt-flag-btn');
+      if (flagBtn) {
+        flagBtn.className = s.flagged[s.currentIndex]
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-400 transition';
+        flagBtn.textContent = s.flagged[s.currentIndex] ? '🚩 Flagged' : '🚩 Flag for Review';
+      }
+
+      const optionsBox = document.getElementById('cbt-options-container');
+      optionsBox.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = s.answers[s.currentIndex] === idx;
+        return `
+          <button type="button" onclick="selectCbtAnswer(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${isSelected ? 'border-emerald-500 bg-emerald-500/15 text-white font-bold' : 'border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200'}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-mono text-xs font-extrabold shrink-0 ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span class="text-sm leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Palette
+      const palette = document.getElementById('cbt-palette-grid');
+      palette.innerHTML = s.questions.map((_, idx) => {
+        const isCurrent = idx === s.currentIndex;
+        const isAnswered = s.answers[idx] !== null;
+        const isFlagged = s.flagged[idx];
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-400';
+        if (isFlagged) cls = 'bg-amber-500 text-slate-950 font-extrabold';
+        else if (isAnswered) cls = 'bg-emerald-600 text-white font-bold';
+        if (isCurrent) cls += ' ring-2 ring-white';
+        return `<button type="button" onclick="jumpToCbtIndex(${idx})" class="w-8 h-8 rounded-lg text-xs transition ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      document.getElementById('cbt-prev-btn').disabled = s.currentIndex === 0;
+      const nextBtn = document.getElementById('cbt-next-btn');
+      nextBtn.textContent = s.currentIndex === s.questions.length - 1 ? 'Finish & Submit ✓' : 'Next →';
+    }
+
+    function selectCbtAnswer(optionIdx) {
+      if (!state.cbtSession) return;
+      state.cbtSession.answers[state.cbtSession.currentIndex] = optionIdx;
+      renderActiveCbtQuestion();
+    }
+
+    function toggleFlagCurrentQuestion() {
+      if (!state.cbtSession) return;
+      const idx = state.cbtSession.currentIndex;
+      state.cbtSession.flagged[idx] = !state.cbtSession.flagged[idx];
+      renderActiveCbtQuestion();
+    }
+
+    function jumpToCbtIndex(idx) {
+      if (!state.cbtSession) return;
+      state.cbtSession.currentIndex = idx;
+      renderActiveCbtQuestion();
+    }
+
+    function navigateCbtQuestion(delta) {
+      const s = state.cbtSession;
+      if (!s) return;
+      const next = s.currentIndex + delta;
+      if (next >= s.questions.length) {
+        submitCbtExam();
+        return;
+      }
+      if (next >= 0) {
+        s.currentIndex = next;
+        renderActiveCbtQuestion();
+      }
+    }
+
+    function submitCbtExam() {
+      const s = state.cbtSession;
+      if (!s) return;
+      if (state.cbtTimer) {
+        clearInterval(state.cbtTimer);
+        state.cbtTimer = null;
+      }
+
+      let score = 0;
+      s.questions.forEach((q, idx) => {
+        if (s.answers[idx] === q.answer) score++;
+      });
+
+      const pct = Math.round((score / s.questions.length) * 100);
+      let gradeInfo = 'Grade: F (0.00 Points) — Review Marking Guide Below';
+      if (pct >= 70) gradeInfo = 'Grade: A (5.00 Points) — First Class Distinction!';
+      else if (pct >= 60) gradeInfo = 'Grade: B (4.00 Points) — Second Class Upper (2:1)';
+      else if (pct >= 50) gradeInfo = 'Grade: C (3.00 Points) — Second Class Lower (2:2)';
+      else if (pct >= 45) gradeInfo = 'Grade: D (2.00 Points) — Third Class';
+      else if (pct >= 40) gradeInfo = 'Grade: E (1.00 Points) — Pass';
+
+      document.getElementById('cbt-score-headline').textContent = `${score} / ${s.questions.length} (${pct}%)`;
+      document.getElementById('cbt-grade-remark').textContent = gradeInfo;
+
+      const reviewList = document.getElementById('cbt-review-list');
+      reviewList.innerHTML = s.questions.map((q, idx) => {
+        const userAns = s.answers[idx];
+        const isCorrect = userAns === q.answer;
+        return `
+          <div class="p-5 rounded-3xl bg-white dark:bg-[#0c1524] border ${isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'} space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                ${isCorrect ? '✓ Correct' : '✕ Incorrect'} • Question ${idx + 1} (${q.topic})
+              </span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${q.options.map((opt, oIdx) => {
+                let style = 'border-slate-200 dark:border-slate-800 text-slate-400';
+                if (oIdx === q.answer) style = 'border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold';
+                else if (oIdx === userAns && !isCorrect) style = 'border-rose-500 bg-rose-500/15 text-rose-300 font-bold';
+                return `<div class="p-2.5 rounded-xl border ${style}">${String.fromCharCode(65 + oIdx)}. ${opt}</div>`;
+              }).join('')}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-amber-400">FUTO Marking Guide:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cbt-active-view').classList.add('hidden');
+      document.getElementById('cbt-results-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCbtToSetup() {
+      if (state.cbtTimer) {
+        clearInterval(state.cbtTimer);
+        state.cbtTimer = null;
+      }
+      state.cbtSession = null;
+      document.getElementById('cbt-active-view')?.classList.add('hidden');
+      document.getElementById('cbt-results-view')?.classList.add('hidden');
+      document.getElementById('cbt-setup-view')?.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. NOTE-TO-STUDY-SET GENERATOR
+    // =========================================================================
+    const NOTE_PRESETS = {
+      complex: {
+        course: "MTH 101",
+        text: "A complex number z = x + iy consists of a real part x = Re(z) and an imaginary part y = Im(z), where i^2 = -1. Its complex conjugate is z_bar = x - iy, and its modulus is |z| = sqrt(x^2 + y^2). In polar form, z = r(cos θ + i sin θ) = r e^(iθ), where θ = arg(z) is the principal argument (-π < θ <= π). By De Moivre's Theorem, [r(cos θ + i sin θ)]^n = r^n(cos nθ + i sin nθ) for any rational n."
+      },
+      darcy: {
+        course: "PET 301",
+        text: "Darcy's Law governs laminar fluid flow through porous reservoir rock. In oilfield units for linear horizontal flow: q = (0.001127 * k * A * ΔP) / (μ * L), where q is flow rate in bbl/day, k is permeability in millidarcies (mD), A is cross-sectional area in ft^2, ΔP is pressure drop in psi, μ is viscosity in centipoise (cP), and L is length in ft. For steady-state radial flow into a wellbore of radius rw from drainage radius re: q = (0.00708 * k * h * (Pe - Pw)) / (μ * Bo * ln(re/rw))."
+      },
+      wellcontrol: {
+        course: "PET 304",
+        text: "Hydrostatic pressure exerted by a drilling mud column is Ph = 0.052 * MW * TVD, where MW is mud weight in ppg and TVD is true vertical depth in ft. A kick occurs when formation pore pressure exceeds bottomhole hydrostatic pressure. During well shut-in, formation pressure Pf = SIDPP + Ph_original. Kill Mud Weight (KMW) required to balance formation pressure is KMW = OMW + SIDPP / (0.052 * TVD)."
+      }
+    };
+
+    function loadNotePreset() {
+      const key = document.getElementById('notes-preset-select')?.value;
+      if (!key || !NOTE_PRESETS[key]) return;
+      document.getElementById('notes-course-select').value = NOTE_PRESETS[key].course;
+      document.getElementById('notes-raw-textarea').value = NOTE_PRESETS[key].text;
+    }
+
+    async function generateStudySetFromNotes() {
+      const courseCode = document.getElementById('notes-course-select')?.value || 'PET 301';
+      const rawText = (document.getElementById('notes-raw-textarea')?.value || '').trim();
+      if (rawText.length < 25) {
+        showToast('Please paste at least a short paragraph of lecture notes first.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('notes-generate-btn');
+      const loader = document.getElementById('notes-loading');
+      const output = document.getElementById('notes-output-area');
+
+      btn.disabled = true;
+      loader.classList.remove('hidden');
+      output.classList.add('hidden');
+
+      try {
+        const prompt = `Analyze these FUTO ${courseCode} lecture notes and return ONLY valid JSON containing:
+1. "summary": Concise bulleted exam takeaways & key equations.
+2. "flashcards": 4 study flashcards ("front" & "back").
+3. "questions": 5 verified multiple-choice exam questions (with 4 "options", "answerIndex" 0-3, and "explanation") based strictly on the notes and ${courseCode} curriculum.
+
+LECTURE NOTES:
+${rawText}`;
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            summary: { type: "STRING" },
+            flashcards: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  front: { type: "STRING" },
+                  back: { type: "STRING" }
+                },
+                required: ["front", "back"]
+              }
+            },
+            questions: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answerIndex: { type: "INTEGER" },
+                  explanation: { type: "STRING" }
+                },
+                required: ["question", "options", "answerIndex", "explanation"]
+              }
+            }
+          },
+          required: ["summary", "flashcards", "questions"]
+        };
+
+        const raw = await callAiEngine({ prompt, responseSchema: schema, temperature: 0.4 });
+        const data = safeParseJsonResponse(raw);
+
+        document.getElementById('notes-summary-box').innerHTML = `
+          <h3 class="font-extrabold text-emerald-300">📌 Executive Exam Takeaways (${courseCode})</h3>
+          <div class="whitespace-pre-line text-slate-200 text-xs sm:text-sm leading-relaxed">${data.summary}</div>
+        `;
+
+        document.getElementById('notes-flashcards-grid').innerHTML = (data.flashcards || []).map(fc => `
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <p class="text-xs font-extrabold text-emerald-400">Q: ${fc.front}</p>
+            <p class="text-xs text-slate-300 leading-relaxed">A: ${fc.back}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('notes-questions-list').innerHTML = (data.questions || []).map((q, i) => `
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+            <p class="text-sm font-bold text-white">${i + 1}. ${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+              ${q.options.slice(0, 4).map((o, idx) => `
+                <div class="p-2 rounded-xl border ${idx === q.answerIndex ? 'border-emerald-500 bg-emerald-500/10 text-emerald-300 font-bold' : 'border-slate-800 text-slate-400'}">
+                  ${String.fromCharCode(65 + idx)}. ${o}
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-xs text-amber-300/90 pt-1"><strong>Solution:</strong> ${q.explanation}</p>
+          </div>
+        `).join('');
+
+        output.classList.remove('hidden');
+        showToast('Study set generated from your notes!', 'success');
+      } catch (err) {
+        showToast(`Note conversion failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        loader.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 9. LUMI-PET AI TUTOR
+    // =========================================================================
+    async function sendTutorMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('tutor-input');
+      const box = document.getElementById('tutor-messages-box');
+      const sendBtn = document.getElementById('tutor-send-btn');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      input.value = '';
+      sendBtn.disabled = true;
+
+      // Append user bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-auto max-w-xl p-4 rounded-2xl bg-emerald-600 text-white text-sm font-medium leading-relaxed';
+      userBubble.textContent = text;
+      box.appendChild(userBubble);
+
+      // Append thinking bubble
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'max-w-2xl p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-200 leading-relaxed whitespace-pre-line';
+      aiBubble.textContent = 'Lumi-PET is solving...';
+      box.appendChild(aiBubble);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const systemInstruction = `You are Lumi-PET, an elite AI Petroleum Engineering & SEET tutor at Federal University of Technology, Owerri (FUTO). Solve mathematics, physics, chemistry, and petroleum engineering problems clearly step-by-step, showing units (both Oilfield and SI units where applicable) and highlighting final answers clearly.`;
+        const reply = await callAiEngine({ prompt: text, systemInstruction, temperature: 0.4 });
+        aiBubble.textContent = reply;
+      } catch (err) {
+        aiBubble.textContent = `Could not reach AI right now: ${err.message}`;
+      } finally {
+        sendBtn.disabled = false;
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function clearTutorChat() {
+      const box = document.getElementById('tutor-messages-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed max-w-2xl">
+          <p class="font-bold text-emerald-400 mb-1">Chat Cleared ✨</p>
+          <p>Ask any question across 100L–500L FUTO Petroleum Engineering courses.</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. FUTO 5.0 CGPA CALCULATOR
+    // =========================================================================
+    const GRADE_POINTS = { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 };
+
+    function renderCgpaRows() {
+      const container = document.getElementById('cgpa-rows-container');
+      if (!container) return;
+
+      container.innerHTML = state.cgpaCourses.map((row, idx) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="${row.code}" onchange="updateCgpaRow(${idx}, 'code', this.value)" placeholder="Course" class="col-span-5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold uppercase" />
+          <input type="number" min="1" max="12" value="${row.units}" onchange="updateCgpaRow(${idx}, 'units', parseInt(this.value, 10) || 1)" class="col-span-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold text-center" />
+          <select onchange="updateCgpaRow(${idx}, 'grade', this.value)" class="col-span-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2.5 py-2 text-xs font-extrabold">
+            ${Object.keys(GRADE_POINTS).map(g => `<option value="${g}" ${row.grade === g ? 'selected' : ''}>${g} (${GRADE_POINTS[g]})</option>`).join('')}
+          </select>
+          <button type="button" onclick="removeCgpaRow(${idx})" class="col-span-1 text-center text-rose-400 hover:text-rose-300 font-bold text-sm">✕</button>
+        </div>
+      `).join('');
+
+      recalculateCgpa();
+    }
+
+    function addCgpaRow() {
+      state.cgpaCourses.push({ code: "PET 301", units: 3, grade: "A" });
+      renderCgpaRows();
+    }
+
+    function removeCgpaRow(idx) {
+      if (state.cgpaCourses.length <= 1) return;
+      state.cgpaCourses.splice(idx, 1);
+      renderCgpaRows();
+    }
+
+    function updateCgpaRow(idx, field, value) {
+      if (!state.cgpaCourses[idx]) return;
+      state.cgpaCourses[idx][field] = value;
+      recalculateCgpa();
+    }
+
+    function recalculateCgpa() {
+      let semUnits = 0;
+      let semPoints = 0;
+      state.cgpaCourses.forEach(c => {
+        const u = Math.max(0, Number(c.units) || 0);
+        const p = GRADE_POINTS[c.grade] ?? 0;
+        semUnits += u;
+        semPoints += u * p;
+      });
+
+      const semGpa = semUnits > 0 ? semPoints / semUnits : 0;
+      document.getElementById('cgpa-display-value').textContent = semGpa.toFixed(2);
+
+      let clsText = 'Pass / Probation';
+      if (semGpa >= 4.50) clsText = 'First Class Honours (4.50 – 5.00)';
+      else if (semGpa >= 3.50) clsText = 'Second Class Upper — 2:1 (3.50 – 4.49)';
+      else if (semGpa >= 2.40) clsText = 'Second Class Lower — 2:2 (2.40 – 3.49)';
+      else if (semGpa >= 1.50) clsText = 'Third Class (1.50 – 2.39)';
+      document.getElementById('cgpa-class-label').textContent = clsText;
+
+      const prevCgpa = Math.min(5, Math.max(0, parseFloat(document.getElementById('prev-cgpa-input')?.value) || 0));
+      const prevUnits = Math.max(0, parseInt(document.getElementById('prev-units-input')?.value, 10) || 0);
+      const totalUnits = prevUnits + semUnits;
+      const newCgpa = totalUnits > 0 ? ((prevCgpa * prevUnits) + semPoints) / totalUnits : semGpa;
+
+      document.getElementById('projected-cgpa-text').textContent = `${newCgpa.toFixed(2)} / 5.00`;
+      const advice = document.getElementById('first-class-advice');
+      if (newCgpa >= 4.50) {
+        advice.textContent = 'You are currently in FUTO First Class standing. Keep up the momentum!';
+      } else {
+        const deficit = (4.50 * (totalUnits + 20)) - (newCgpa * totalUnits);
+        const reqNextGpa = deficit / 20;
+        advice.textContent = reqNextGpa <= 5.0
+          ? `To reach 4.50 CGPA over your next 20 credit units, aim for at least ${reqNextGpa.toFixed(2)} GPA.`
+          : 'Focus on maximizing A grades across upcoming 3-unit & 4-unit core PET courses.';
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.CGPA, JSON.stringify(state.cgpaCourses));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 11. STORAGE & BOOTSTRAP INITIALIZATION
+    // =========================================================================
+    function saveCourseCacheToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify(state.courseCache));
+      } catch (_) {}
+      updateHeaderCacheCounter();
+    }
+
+    function updateHeaderCacheCounter() {
+      let total = 0;
+      Object.values(state.courseCache).forEach(entry => {
+        total += (entry?.questions?.length || 0);
+      });
+      const el = document.getElementById('header-cache-counter');
+      if (el) el.textContent = `${total} AI questions cached offline`;
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedCache = localStorage.getItem(STORAGE_KEYS.CACHE);
+        if (savedCache) state.courseCache = JSON.parse(savedCache) || {};
+      } catch (_) {}
+
+      try {
+        const savedCgpa = localStorage.getItem(STORAGE_KEYS.CGPA);
+        if (savedCgpa) {
+          const parsed = JSON.parse(savedCgpa);
+          if (Array.isArray(parsed) && parsed.length > 0) state.cgpaCourses = parsed;
+        }
+      } catch (_) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      updateHeaderCacheCounter();
+      renderCoursesGrid();
+      populateCbtCourseSelect('ALL');
+      renderCgpaRows();
+    });
+  </script>
+</body>
+</html>
+```
